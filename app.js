@@ -6,6 +6,16 @@ const state = {
   // Filters
   notifFilter: 'Semua',
   skillFilter: 'Semua',
+  selectedMappingId: 'm4',
+  selectedXaiIdx: 0,
+  karaAnswer: null,
+  berandaSimPowerBI: false,
+  karaDrawerOpen: false,
+  karaHistory: [],
+  karaCanvasMode: 'skor', // 'skor' | 'koreksi' | 'lowongan' | 'verif'
+  karaScope: 'Semua',
+  karaCanvasSim: { powerbi: false, abtesting: false, mlvalid: false },
+  karaSelectedAlt: 'Supervised Machine Learning Fundamentals',
   jobTab: 'cari', // 'cari' | 'lamaran'
   jobFilter: 'Semua',
   inputMode: 'manual',
@@ -23,12 +33,14 @@ const state = {
     {
       id: 'm1',
       code: 'SKKNI-DA-01',
+      phrase: 'visualisasi dashboard di tugas kuliah',
       quote: '"visualisasi dashboard di tugas kuliah"',
       short: 'BI & Data Viz',
       standard: 'Business Intelligence & Data Visualization',
       taxonomy: 'SKKNI',
       level: 'Menengah',
       confidence: 96,
+      reason: 'Frasa "visualisasi dashboard" sangat spesifik dan langsung cocok dengan unit kompetensi pelaporan BI pada SKKNI.',
       status: 'high',
       color: '#2563EA',
       alternatives: [
@@ -40,12 +52,14 @@ const state = {
     {
       id: 'm2',
       code: 'SKKNI-DB-04',
+      phrase: 'bikin query SQL dasar',
       quote: '"bikin query SQL dasar"',
       short: 'SQL Querying',
       standard: 'SQL Querying & Relational Database',
       taxonomy: 'SKKNI',
       level: 'Menengah',
       confidence: 94,
+      reason: 'Menyebut teknologi eksplisit (SQL) dan aktivitas teknis (query) yang selaras dengan standar basis data relasional.',
       status: 'high',
       color: '#1E3993',
       alternatives: [
@@ -57,12 +71,14 @@ const state = {
     {
       id: 'm3',
       code: 'ESCO-PY-12',
+      phrase: 'mengolah data penjualan pakai Python',
       quote: '"mengolah data penjualan pakai Python"',
       short: 'Python EDA',
       standard: 'Python Data Wrangling & EDA',
       taxonomy: 'ESCO',
       level: 'Menengah',
       confidence: 92,
+      reason: 'Kombinasi "mengolah data penjualan" + "Python" memiliki kemiripan makna tinggi (0.92) dengan Data Wrangling & EDA.',
       status: 'high',
       color: '#15803D',
       alternatives: [
@@ -74,12 +90,14 @@ const state = {
     {
       id: 'm4',
       code: 'ESCO-ML-07',
+      phrase: 'paham dasar machine learning',
       quote: '"paham dasar machine learning"',
       short: 'Machine Learning',
       standard: 'Supervised Machine Learning Fundamentals',
       taxonomy: 'ESCO',
       level: 'Dasar',
       confidence: 74,
+      reason: 'Frasa "paham dasar" bersifat umum tanpa nama algoritma/proyek spesifik, sehingga AI menandainya untuk kamu tinjau atau koreksi.',
       status: 'review',
       color: '#FDB800',
       alternatives: [
@@ -403,6 +421,8 @@ const state = {
       title: 'Analisis Data Penjualan Ritel',
       meta: 'Proyek Kuliah • Okt 2026',
       link: 'github.com/afiefamarpurnomo/retail-bi',
+      verified: true,
+      verifyLog: ['Domain bukti valid (GitHub Repo)', 'Struktur STAR lengkap dengan angka dampak (65%)', '3 kompetensi cocok SKKNI'],
       impact: 'Membersihkan 12.000 baris transaksi & memangkas waktu rekap mingguan hingga 65%.',
       skills: ['Python', 'SQL', 'BI & Dashboard'],
     },
@@ -411,6 +431,8 @@ const state = {
       title: 'Portal Manajemen Event Kampus',
       meta: 'Proyek Organisasi • Agu 2026',
       link: 'github.com/afiefamarpurnomo/event-kampus',
+      verified: true,
+      verifyLog: ['Domain bukti valid (GitHub Repo)', 'Struktur STAR lengkap dengan angka dampak (450+)', '2 kompetensi cocok SKKNI'],
       impact: 'Mengelola pendaftaran 450+ peserta dan otomatisasi rekap kehadiran berbasis SQL.',
       skills: ['SQL', 'Data Cleaning'],
     },
@@ -570,8 +592,10 @@ function renderGaugeSVG(percent) {
 // ================= VIEW 1: BERANDA (BENTO CLEAN) =================
 function renderBeranda() {
   const { skkni, pow, misi, total } = getScoreBreakdown();
+  const simActive = state.berandaSimPowerBI;
+  const displayTotal = simActive ? Math.min(98, total + 8) : total;
   const doneSessions = state.microSessions.filter((s) => s.done).length;
-  const pbiPct = doneSessions >= 3 ? 62 : 40;
+  const pbiPct = simActive ? 80 : doneSessions >= 3 ? 62 : 40;
   const topJobs = state.jobs.filter((j) => j.recommended);
   const days = [
     { d: 'Sen', a: 28, b: 18, c: 12, active: false },
@@ -584,14 +608,34 @@ function renderBeranda() {
   ];
 
   return `
-    <div class="bento-shell">
+    <div class="stack-md">
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:20px; color:var(--brand-900);">Beranda</h2>
+          <p class="card-sub">Halo, Afief! Pantau kesiapan karier, pemetaan SKKNI, dan rekomendasi lowonganmu hari ini.</p>
+        </div>
+        <span class="badge badge-brand">Target: ${state.settings.targetRole}</span>
+      </div>
+
+      ${
+        simActive
+          ? `
+        <div class="sim-active-banner" role="status">
+          <span><strong>✦ Mode Pratinjau Simulasi AI Aktif:</strong> Jika target <strong>Power BI (DAX &amp; KPI)</strong> mencapai 80%, skor kesiapan naik <strong>${total}% → ${displayTotal}% (+8%)</strong>.</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-beranda-sim">Reset Pratinjau</button>
+        </div>
+      `
+          : ''
+      }
+
+      <div class="bento-shell">
       <div class="bento-main">
         <!-- ROW 1: Split Overview Card -->
         <section class="card overview-split">
           <div class="stack-sm">
             <div class="row-between">
               <div>
-                <div class="kpi-xl">${total}%</div>
+                <div class="kpi-xl">${displayTotal}%${simActive ? `<span class="kpi-sim-delta">+8% simulasi</span>` : ''}</div>
                 <div class="card-sub">Kesiapan karier • Target: ${state.settings.targetRole}</div>
               </div>
               <div class="row-wrap" style="font-size:11.5px; color:var(--text-secondary);">
@@ -657,14 +701,22 @@ function renderBeranda() {
 
           <section class="card" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
             <div class="stack-xs">
-              <div class="card-label">Saran Cepat dari Kara</div>
+              <div class="row-between" style="gap:8px;">
+                <div class="card-label">Saran Cepat dari Kara</div>
+                <span class="badge badge-brand" style="font-size:10.5px;">Explainable AI</span>
+              </div>
               <p class="card-sub" style="line-height:1.45;">
-                Tutup gap Power BI untuk menaikkan kecocokan <strong>Junior Data Analyst</strong> dari 78% → 86%.
+                Tutup gap <strong>Power BI</strong> untuk menaikkan kesiapanmu <strong>${total}% → ${Math.min(98, total + 8)}%</strong> dan kecocokan lowongan utama ke <strong>86%</strong>.
               </p>
-              <button type="button" class="btn btn-primary btn-sm" style="width:fit-content; margin-top:4px;" data-open-job-modal="job1">Coba Simulasi What-If →</button>
+              <div class="row-wrap" style="margin-top:4px;">
+                <button type="button" class="btn ${simActive ? 'btn-accent' : 'btn-primary'} btn-sm" id="btn-toggle-beranda-sim">
+                  ${simActive ? '✓ Pratinjau Aktif (Reset)' : '✦ Pratinjau Dampak (+8%)'}
+                </button>
+                <button type="button" class="btn btn-soft btn-sm" data-open-job-modal="job1">Detail What-If →</button>
+              </div>
             </div>
             <div style="flex-shrink:0;">
-              ${renderMascotSVG({ size: 82, mood: 'happy', idPrefix: 'tip-kara' })}
+              ${renderMascotSVG({ size: 82, mood: simActive ? 'celebrate' : 'happy', idPrefix: 'tip-kara' })}
             </div>
           </section>
         </div>
@@ -708,9 +760,9 @@ function renderBeranda() {
                 <div class="card-label">Kesehatan Profil</div>
                 <div class="card-sub">Status saat ini</div>
               </div>
-              <span class="badge badge-success">↗ +6%</span>
+              <span class="badge badge-success">${simActive ? '✦ Simulasi +8%' : '↗ +6%'}</span>
             </div>
-            ${renderGaugeSVG(total)}
+            ${renderGaugeSVG(displayTotal)}
             <p class="card-sub" style="text-align:center; font-size:11px;">
               Berdasarkan standar SKKNI, bukti proyek, dan progres belajar mikro.
             </p>
@@ -812,13 +864,48 @@ function renderBeranda() {
         </section>
       </aside>
     </div>
+    </div>
   `;
+}
+
+// Real Smart Verifier for Portfolio Proof-of-Work (rejects empty/invalid links!)
+function verifyPortfolioInput(link, rawNote, starGenerated) {
+  const cleanLink = (link || '').trim();
+  const validHostRe = /(github\.com\/[^\s]+\/[^\s]+|figma\.com\/[^\s]+|drive\.google\.com\/[^\s]+|behance\.net\/[^\s]+|kaggle\.com\/[^\s]+|notion\.site\/[^\s]+)/i;
+  const linkValid = validHostRe.test(cleanLink);
+  const hasMetric = /\d+/.test(rawNote || '') || starGenerated;
+  const textLower = (rawNote || '').toLowerCase();
+  const detectedSkills = [];
+  if (textLower.includes('python')) detectedSkills.push('Python');
+  if (textLower.includes('sql') || textLower.includes('mysql')) detectedSkills.push('SQL');
+  if (textLower.includes('dashboard') || textLower.includes('kpi') || textLower.includes('power bi')) detectedSkills.push('BI & Dashboard');
+  if (textLower.includes('laravel') || textLower.includes('web')) detectedSkills.push('Web Development');
+  if (!detectedSkills.length) detectedSkills.push('Data Analysis');
+
+  const allPass = linkValid && hasMetric;
+  return {
+    linkValid,
+    linkMsg: linkValid
+      ? `Tautan bukti publik valid (${cleanLink})`
+      : cleanLink
+      ? `Tautan "${cleanLink}" belum mengarah ke repositori/dokumen bukti publik (GitHub, Figma, Drive, Kaggle)`
+      : 'Tautan bukti masih kosong — proyek tanpa tautan bukti tidak bisa mendapat lencana Terverifikasi',
+    starValid: hasMetric,
+    starMsg: hasMetric
+      ? starGenerated
+        ? 'Struktur bukti STAR lengkap (Konteks, Peran, Hasil Terukur)'
+        : 'Mengandung angka/metrik dampak terukur'
+      : 'Belum ada angka dampak terukur — klik "Bantu Rapikan ke Format STAR" atau tambahkan metrik hasil',
+    detectedSkills,
+    allPass,
+  };
 }
 
 // ================= VIEW 2: DASHBOARD PEMETAAN SKILL (BUKAN FORM!) =================
 function renderPemetaan() {
   const { skkni } = getScoreBreakdown();
   const reviewCount = state.mappings.filter((m) => m.status === 'review').length;
+  const activeMap = state.mappings.find((m) => m.id === state.selectedMappingId) || state.mappings[0];
   const filtered = state.mappings.filter((m) => {
     if (state.skillFilter === 'SKKNI') return m.taxonomy === 'SKKNI';
     if (state.skillFilter === 'ESCO') return m.taxonomy === 'ESCO';
@@ -826,13 +913,21 @@ function renderPemetaan() {
     return true;
   });
 
+  const hlSpan = (id, text) => {
+    const m = state.mappings.find((x) => x.id === id);
+    if (!m) return text;
+    const cls = m.status === 'review' ? 'hl-review' : m.status === 'edited' ? 'hl-edited' : 'hl-high';
+    const act = activeMap && activeMap.id === id ? 'active-hl' : '';
+    return `<button type="button" class="phrase-hl ${cls} ${act}" data-hl-map="${id}" title="Klik untuk lihat alasan pemetaan AI">${text}</button>`;
+  };
+
   return `
     <div class="stack-md">
       <!-- Dashboard Header + CTA Modal -->
       <div class="row-between" style="flex-wrap:wrap;">
         <div>
-          <h2 style="font-size:20px; color:var(--brand-900);">Dashboard Pemetaan Skill</h2>
-          <p class="card-sub">Ringkasan profil kompetensi terstandar SKKNI &amp; ESCO dari pengalaman dan CV-mu.</p>
+          <h2 style="font-size:20px; color:var(--brand-900);">Pemetaan Skill</h2>
+          <p class="card-sub">Jembatan transparan dari bahasa pengalaman mahasiswa ke standar SKKNI &amp; ESCO (Human-in-the-Loop).</p>
         </div>
         <button type="button" class="btn btn-primary" data-open-pemetaan-modal="true">+ Perbarui Pengalaman / Upload CV</button>
       </div>
@@ -854,7 +949,7 @@ function renderPemetaan() {
             <span class="badge badge-success">✓ Tersinkron</span>
           </div>
           <div style="font-size:15px; font-weight:800; color:var(--brand-900); margin-top:2px;">CV_Afief_Amar_2026.pdf</div>
-          <div class="card-sub">+ 2 pengalaman proyek manual terdeteksi</div>
+          <div class="card-sub">+ input bahasa santai terpetakan</div>
         </section>
 
         <section class="card stack-xs">
@@ -863,9 +958,51 @@ function renderPemetaan() {
             ${reviewCount > 0 ? `<span class="badge badge-warning">${reviewCount} Perlu Ditinjau</span>` : `<span class="badge badge-success">✓ Semua Valid</span>`}
           </div>
           <div class="kpi-lg">${state.mappings.length - reviewCount}/${state.mappings.length}</div>
-          <div class="card-sub">Prinsip Human-in-the-Loop: kamu bisa mengoreksi kapan saja</div>
+          <div class="card-sub">Klik frasa di bawah untuk melihat alasan keyakinan AI</div>
         </section>
       </div>
+
+      <!-- SMART INTERFACE #1: Live Interactive Semantic Highlight Bridge -->
+      ${
+        activeMap
+          ? `
+        <section class="card stack-md">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <div>
+              <div class="card-label">✨ Jembatan Semantik Interaktif (Bahasa Santai → Standar Industri)</div>
+              <div class="card-sub">Klik frasa berwarna pada kalimat pengalamanmu untuk melihat alasan pemetaan &amp; tingkat keyakinan AI.</div>
+            </div>
+            <span class="badge badge-brand">Klik frasa untuk inspeksi</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="semantic-canvas">
+              "Saya biasa ${hlSpan('m3', 'mengolah data penjualan pakai Python')}, ${hlSpan('m2', 'bikin query SQL dasar')}, ${hlSpan('m1', 'visualisasi dashboard di tugas kuliah')}, dan ${hlSpan('m4', 'paham dasar machine learning')}."
+            </div>
+
+            <div class="item-card ${activeMap.status === 'review' ? 'review' : 'card-brand-tint'} stack-xs">
+              <div class="row-between">
+                <span class="badge badge-navy">${activeMap.code} • ${activeMap.taxonomy}</span>
+                <span class="badge ${activeMap.status === 'review' ? 'badge-warning' : activeMap.status === 'edited' ? 'badge-brand' : 'badge-success'}">
+                  ${activeMap.status === 'edited' ? '✓ Disesuaikan Pengguna' : `Keyakinan AI: ${activeMap.confidence}%`}
+                </span>
+              </div>
+              <div style="font-size:15px; font-weight:800; color:var(--brand-900); margin-top:2px;">→ ${activeMap.standard}</div>
+              <p style="font-size:12.5px; color:var(--text-primary); line-height:1.5;">
+                <strong>Kenapa ${activeMap.confidence}%?</strong> ${activeMap.reason}
+              </p>
+              <div class="row-between" style="margin-top:4px;">
+                <span class="card-sub">Level saat ini: <strong>${activeMap.level}</strong></span>
+                <button type="button" class="btn ${activeMap.status === 'review' ? 'btn-accent' : 'btn-primary'} btn-sm" data-edit-mapping="${activeMap.id}">
+                  ${activeMap.status === 'review' ? 'Tinjau & Koreksi Sekarang →' : '✎ Ubah / Sesuaikan'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `
+          : ''
+      }
 
       <!-- Filter Bar + Grid Kartu Kompetensi -->
       <section class="card stack-md">
@@ -887,8 +1024,9 @@ function renderPemetaan() {
                   : m.status === 'edited'
                   ? `<span class="badge badge-brand">✓ Disesuaikan Pengguna</span>`
                   : `<span class="badge badge-success">✓ Kecocokan Tinggi • ${m.confidence}%</span>`;
+              const isAct = activeMap && activeMap.id === m.id;
               return `
-                <div class="item-card ${m.status === 'review' ? 'review' : ''} stack-sm">
+                <div class="item-card ${m.status === 'review' ? 'review' : ''} ${isAct ? 'card-accent-border' : ''} stack-sm" data-hl-map="${m.id}" style="cursor:pointer;">
                   <div class="row-between">
                     <span class="badge badge-neutral">${m.code} • ${m.taxonomy}</span>
                     ${badgeHtml}
@@ -937,7 +1075,7 @@ function renderLowongan() {
       <!-- Dashboard Header & Tabs -->
       <div class="row-between" style="flex-wrap:wrap;">
         <div>
-          <h2 style="font-size:20px; color:var(--brand-900);">Dashboard Lowongan</h2>
+          <h2 style="font-size:20px; color:var(--brand-900);">Lowongan</h2>
           <p class="card-sub">Jelajahi seluruh lowongan magang &amp; entry-level, lengkap dengan rekomendasi khusus berbasis SKKNI.</p>
         </div>
         <div class="seg-tabs" role="tablist">
@@ -1006,6 +1144,11 @@ function renderLowongan() {
                       <span class="badge ${j.baseMatch >= 70 ? 'badge-success' : 'badge-neutral'}">${j.baseMatch}% Cocok</span>
                       <span class="badge badge-neutral">${j.portal}</span>
                     </div>
+                  </div>
+
+                  <div class="ai-reason-strip">
+                    <span><strong>✦ Alasan AI:</strong> ${j.xaiPairs[0].note}</span>
+                    <span style="font-weight:700; color:var(--brand-700);">Gap utama: ${j.gaps[0].name.split(' (')[0]} (+${j.gaps[0].boost}%)</span>
                   </div>
 
                   <div class="row-wrap">
@@ -1088,7 +1231,7 @@ function renderSkillGap() {
       <!-- Header -->
       <div class="row-between" style="flex-wrap:wrap;">
         <div>
-          <h2 style="font-size:20px; color:var(--brand-900);">Dashboard Skill Gap &amp; Belajar Mikro</h2>
+          <h2 style="font-size:20px; color:var(--brand-900);">Skill Gap &amp; Belajar Mikro</h2>
           <p class="card-sub">Klik skill untuk melihat detail sub-kompetensi SKKNI, materi gratis, dan panduan mini-proyek bukti karya.</p>
         </div>
         <div class="row-wrap">
@@ -1266,7 +1409,7 @@ function renderPortofolio() {
       <!-- Header + CTA Modal -->
       <div class="row-between" style="flex-wrap:wrap;">
         <div>
-          <h2 style="font-size:20px; color:var(--brand-900);">Dashboard Portofolio (Proof-of-Work)</h2>
+          <h2 style="font-size:20px; color:var(--brand-900);">Portofolio (Proof-of-Work)</h2>
           <p class="card-sub">Kelola seluruh bukti karya terverifikasi, draf otomatis dari CV, dan kartu QR rekruter.</p>
         </div>
         <button type="button" class="btn btn-primary" data-open-add-proj="true">+ Tambah Proyek (STAR AI)</button>
@@ -1312,9 +1455,13 @@ function renderPortofolio() {
                 <div class="row-between" style="align-items:flex-start;">
                   <div>
                     <div style="font-size:15.5px; font-weight:800; color:var(--brand-900);">${p.title}</div>
-                    <div class="card-sub">${p.meta} • <span style="color:var(--brand-600);">${p.link}</span></div>
+                    <div class="card-sub">${p.meta} • <span style="color:var(--brand-600);">${p.link || 'Belum ada tautan publik'}</span></div>
                   </div>
-                  <span class="badge badge-success">✓ Tautan &amp; Struktur Terverifikasi</span>
+                  ${
+                    p.verified !== false
+                      ? `<span class="badge badge-success" title="${(p.verifyLog || []).join(' • ')}">✓ Tautan &amp; Struktur Terverifikasi</span>`
+                      : `<span class="badge badge-warning">⚠ Draf — Belum Terverifikasi</span>`
+                  }
                 </div>
                 <p style="font-size:12.5px; color:var(--text-primary); background:var(--bg-canvas); padding:10px 12px; border-radius:10px;">
                   <strong>Hasil terukur:</strong> ${p.impact}
@@ -1697,18 +1844,28 @@ function openJobDetailModal(jobId) {
           </div>
 
           <div class="stack-xs">
-            <div class="card-label">Bukti Pencocokan Semantik</div>
-            ${job.xaiPairs
-              .map(
-                (p) => `
-              <div class="item-card stack-xs" style="padding:12px;">
-                <div style="font-size:12px;"><strong>Pengalamanmu:</strong> ${p.user}</div>
-                <div style="font-size:12px; color:var(--brand-900);"><strong>Syarat Lowongan:</strong> ${p.req}</div>
-                <div class="row-wrap"><span class="badge badge-success">Kemiripan ${p.sim}%</span><span class="card-sub">${p.note}</span></div>
-              </div>
-            `
-              )
-              .join('')}
+            <div class="card-label">Eksplorasi Bukti Pencocokan Semantik (Klik syarat)</div>
+            <div class="stack-xs">
+              ${job.xaiPairs
+                .map(
+                  (p, idx) => `
+                <button type="button" class="xai-req-btn ${state.selectedXaiIdx === idx ? 'active' : ''}" data-m-xai="${idx}">
+                  <span style="font-size:12.5px; font-weight:700; color:var(--brand-900);">${p.req}</span>
+                  <span class="badge badge-success">✓ ${p.sim}%</span>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+            ${(() => {
+              const activePair = job.xaiPairs[state.selectedXaiIdx] || job.xaiPairs[0];
+              return `
+                <div class="item-card stack-xs" style="padding:12px; background:var(--brand-50); border-color:var(--brand-100);">
+                  <div style="font-size:12px;"><strong>Dijawab oleh pengalamanmu:</strong> ${activePair.user}</div>
+                  <div style="font-size:12px; color:var(--brand-700);"><strong>Analisis SBERT (${activePair.sim}%):</strong> ${activePair.note}</div>
+                </div>
+              `;
+            })()}
           </div>
 
           <div class="row-wrap">
@@ -1772,6 +1929,12 @@ function openJobDetailModal(jobId) {
         draw();
       })
     );
+    body.querySelectorAll('[data-m-xai]').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.selectedXaiIdx = Number(b.dataset.mXai);
+        draw();
+      })
+    );
     body.querySelector('#btn-m-reset-sim')?.addEventListener('click', () => {
       state.whatIfActive = { powerbi: false, abtesting: false };
       draw();
@@ -1805,6 +1968,9 @@ function openTambahProyekModal(prefillDraft = null) {
 
   const draw = () => {
     const pf = state.portfolioForm;
+    const check = verifyPortfolioInput(pf.link, pf.rawNote, pf.starGenerated);
+    const boxCls = check.allPass ? 'pass' : !check.linkValid ? 'fail' : 'warn';
+
     body.innerHTML = `
       <div class="stack-sm">
         <div>
@@ -1812,12 +1978,12 @@ function openTambahProyekModal(prefillDraft = null) {
           <input id="mp-title" class="input" value="${pf.title}" />
         </div>
         <div>
-          <label class="field-label" for="mp-link">Tautan Bukti Publik (GitHub / Drive / Figma)</label>
-          <input id="mp-link" class="input" value="${pf.link}" />
+          <label class="field-label" for="mp-link">Tautan Bukti Publik (GitHub / Drive / Figma / Kaggle)</label>
+          <input id="mp-link" class="input" value="${pf.link}" placeholder="Contoh: github.com/username/nama-repo" />
         </div>
         <div>
           <label class="field-label" for="mp-raw">Cerita Singkat Proyek (Bahasa Bebas)</label>
-          <textarea id="mp-raw" class="textarea" style="min-height:78px;">${pf.rawNote}</textarea>
+          <textarea id="mp-raw" class="textarea" style="min-height:74px;">${pf.rawNote}</textarea>
         </div>
       </div>
 
@@ -1838,43 +2004,82 @@ function openTambahProyekModal(prefillDraft = null) {
             <div><strong>Hasil:</strong> ${pf.star.hasil}</div>
           </div>
         </div>
-
-        <div style="padding:12px 14px; border-radius:12px; background:var(--success-bg); font-size:12px;" class="stack-xs">
-          <strong style="color:var(--success-fg);">Checklist Verifikasi Transparan</strong>
-          <div>✓ Tautan publik <code>${pf.link}</code> dapat diakses</div>
-          <div>✓ Struktur STAR lengkap &amp; terukur</div>
-          <div>✓ 3 kompetensi selaras SKKNI: Python, SQL, Power BI</div>
-        </div>
       `
           : ''
       }
 
+      <!-- LIVE TRANSPARENT AI VERIFIER (Checks empty/invalid links in real time!) -->
+      <div class="verify-box ${boxCls}">
+        <div class="row-between">
+          <strong style="color:${check.allPass ? 'var(--success-fg)' : !check.linkValid ? 'var(--error-fg)' : 'var(--warning-fg)'};">
+            ${check.allPass ? '🛡 Lolos Verifikasi Transparan AI' : !check.linkValid ? '✕ Verifikasi Tautan Gagal (Coba isi link GitHub/Figma/Drive)' : '⚠ Hampir Lolos Verifikasi'}
+          </strong>
+          <span class="badge ${check.allPass ? 'badge-success' : 'badge-warning'}">${check.allPass ? 'Siap Terverifikasi' : 'Status: Draf'}</span>
+        </div>
+        <div class="verify-line"><span>${check.linkValid ? '✓' : '✕'}</span><span>${check.linkMsg}</span></div>
+        <div class="verify-line"><span>${check.starValid ? '✓' : '⚠'}</span><span>${check.starMsg}</span></div>
+        <div class="verify-line"><span>✓</span><span>Kompetensi SKKNI terdeteksi: <strong>${check.detectedSkills.join(', ')}</strong></span></div>
+      </div>
+
       <div class="row-between">
         <button type="button" class="btn btn-outline" data-close-dialog="modal-tambah-proyek">Batal</button>
-        <button type="button" class="btn btn-primary" id="btn-mp-save">Verifikasi &amp; Simpan ke Portofolio ✓</button>
+        <button type="button" class="btn ${check.allPass ? 'btn-primary' : 'btn-accent'}" id="btn-mp-save">
+          ${check.allPass ? 'Verifikasi & Simpan ke Portofolio ✓' : 'Simpan Sebagai Draf (Belum Terverifikasi)'}
+        </button>
       </div>
     `;
 
     body.querySelector('#mp-title')?.addEventListener('input', (e) => (state.portfolioForm.title = e.target.value));
-    body.querySelector('#mp-link')?.addEventListener('input', (e) => (state.portfolioForm.link = e.target.value));
+    body.querySelector('#mp-link')?.addEventListener('input', (e) => {
+      state.portfolioForm.link = e.target.value;
+      // Live update verifier box without losing focus
+      const liveCheck = verifyPortfolioInput(state.portfolioForm.link, state.portfolioForm.rawNote, state.portfolioForm.starGenerated);
+      const vb = body.querySelector('.verify-box');
+      const sb = body.querySelector('#btn-mp-save');
+      if (vb) {
+        vb.className = `verify-box ${liveCheck.allPass ? 'pass' : !liveCheck.linkValid ? 'fail' : 'warn'}`;
+        vb.innerHTML = `
+          <div class="row-between">
+            <strong style="color:${liveCheck.allPass ? 'var(--success-fg)' : !liveCheck.linkValid ? 'var(--error-fg)' : 'var(--warning-fg)'};">
+              ${liveCheck.allPass ? '🛡 Lolos Verifikasi Transparan AI' : !liveCheck.linkValid ? '✕ Verifikasi Tautan Gagal (Link kosong / bukan domain bukti)' : '⚠ Hampir Lolos Verifikasi'}
+            </strong>
+            <span class="badge ${liveCheck.allPass ? 'badge-success' : 'badge-warning'}">${liveCheck.allPass ? 'Siap Terverifikasi' : 'Status: Draf'}</span>
+          </div>
+          <div class="verify-line"><span>${liveCheck.linkValid ? '✓' : '✕'}</span><span>${liveCheck.linkMsg}</span></div>
+          <div class="verify-line"><span>${liveCheck.starValid ? '✓' : '⚠'}</span><span>${liveCheck.starMsg}</span></div>
+          <div class="verify-line"><span>✓</span><span>Kompetensi SKKNI terdeteksi: <strong>${liveCheck.detectedSkills.join(', ')}</strong></span></div>
+        `;
+      }
+      if (sb) {
+        sb.className = `btn ${liveCheck.allPass ? 'btn-primary' : 'btn-accent'}`;
+        sb.textContent = liveCheck.allPass ? 'Verifikasi & Simpan ke Portofolio ✓' : 'Simpan Sebagai Draf (Belum Terverifikasi)';
+      }
+    });
     body.querySelector('#mp-raw')?.addEventListener('input', (e) => (state.portfolioForm.rawNote = e.target.value));
     body.querySelector('#btn-mp-star')?.addEventListener('click', () => {
       state.portfolioForm.starGenerated = true;
       draw();
     });
     body.querySelector('#btn-mp-save')?.addEventListener('click', () => {
+      const finalCheck = verifyPortfolioInput(state.portfolioForm.link, state.portfolioForm.rawNote, state.portfolioForm.starGenerated);
       state.projects.unshift({
         id: 'p' + (state.projects.length + 1),
         title: state.portfolioForm.title || 'Proyek Baru',
         meta: 'Bukti Karya • Des 2026',
-        link: state.portfolioForm.link,
-        impact: state.portfolioForm.star.hasil,
-        skills: ['Python', 'SQL', 'Power BI'],
+        link: state.portfolioForm.link.trim(),
+        verified: finalCheck.allPass,
+        verifyLog: [finalCheck.linkMsg, finalCheck.starMsg],
+        impact: state.portfolioForm.starGenerated ? state.portfolioForm.star.hasil : state.portfolioForm.rawNote,
+        skills: finalCheck.detectedSkills,
       });
       if (prefillDraft) state.cvDrafts = state.cvDrafts.filter((d) => d.id !== prefillDraft.id);
       state.portfolioForm.starGenerated = false;
       dialog.close();
-      showToast('✓ Proyek terverifikasi & ditambahkan ke Dashboard Portofolio!');
+      showToast(
+        finalCheck.allPass
+          ? '✓ Proyek terverifikasi AI & ditambahkan ke Portofolio!'
+          : '⚠ Proyek disimpan sebagai Draf (lengkapi tautan bukti agar terverifikasi).'
+      );
       navigate('portofolio');
     });
   };
@@ -2205,62 +2410,724 @@ function openSettingsDialog() {
   dialog.showModal();
 }
 
-// ================= KARA & RENDER =================
-function updateKaraCompanion() {
-  const avatarSlot = document.getElementById('kara-fab-avatar');
-  const tipEl = document.getElementById('kara-tip-text');
-  const actionsEl = document.getElementById('kara-quick-actions');
-  if (!avatarSlot) return;
+// ================= KARA COPILOT DRAWER & SMART COMMAND BAR =================
+const VIEW_LABELS = {
+  beranda: 'Beranda',
+  pemetaan: 'Pemetaan Skill',
+  lowongan: 'Lowongan',
+  skillgap: 'Skill Gap',
+  portofolio: 'Portofolio',
+  settings: 'Pengaturan',
+};
 
-  let mood = 'happy';
-  let tip = 'Halo Afief! Aku Kara. Klik menu di samping atau tombol cepat di bawah untuk mengeksplorasi fitur Kariantara.';
-  let quick = [
-    { label: 'Pemetaan Skill', nav: 'pemetaan' },
-    { label: 'Dashboard Lowongan', nav: 'lowongan' },
-  ];
-
+function getContextPrompts() {
+  const { total } = getScoreBreakdown();
   if (state.view === 'pemetaan') {
-    mood = state.mappings.some((m) => m.status === 'review') ? 'thinking' : 'celebrate';
-    tip = 'Klik "Tinjau & Koreksi" pada kartu kuning (74%) atau klik "+ Perbarui Pengalaman / Upload CV" untuk memetakan skill baru.';
-    quick = [{ label: 'Buka Lowongan →', nav: 'lowongan' }];
-  } else if (state.view === 'lowongan') {
-    tip = 'Lihat kolom "Rekomendasi Untukmu" di kanan, lalu klik "Buka Simulasi What-If" untuk menguji kenaikan skor kecocokan!';
-    quick = [{ label: 'Atur Skill Gap →', nav: 'skillgap' }];
-  } else if (state.view === 'portofolio') {
-    tip = 'Klik "+ Tambah Proyek (STAR AI)" atau lengkapi draf otomatis dari CV-mu untuk merapikannya ke format STAR!';
-    quick = [{ label: 'Kembali ke Beranda', nav: 'beranda' }];
+    return [
+      'Kenapa Machine Learning cuma 74%?',
+      'Cara kerja SBERT memetakan CV',
+      'Koreksi skill yang perlu ditinjau',
+    ];
+  }
+  if (state.view === 'lowongan') {
+    return [
+      'Lowongan terbaik tanpa Power BI',
+      'Simulasikan What-If ke 86%',
+      'Kenapa PT Nusantara Digital 78%?',
+    ];
+  }
+  if (state.view === 'skillgap') {
+    return [
+      'Skill mana paling cepat naikkan skor?',
+      'Jadwalkan sesi Power BI minggu ini',
+      'Buka panduan mini-proyek ritel',
+    ];
+  }
+  if (state.view === 'portofolio') {
+    return [
+      'Bagaimana AI memverifikasi link karya?',
+      'Ubah catatan kuliah jadi format STAR',
+      'Cek draf proyek dari CV',
+    ];
+  }
+  return [
+    `Kenapa skor kesiapan saya ${total}%?`,
+    'Simulasikan dampak tutup gap Power BI',
+    'Lowongan terbaik tanpa Power BI',
+  ];
+}
+
+function buildKaraResponse(rawQuery) {
+  const q = (rawQuery || '').toLowerCase();
+  const { total, skkni, pow, misi } = getScoreBreakdown();
+
+  if (q.includes('74') || q.includes('machine') || q.includes('koreksi') || q.includes('tinjau')) {
+    return {
+      trace: [
+        '1. Memeriksa frasa "paham dasar machine learning" di CV',
+        '2. Cosine similarity SBERT ke ESCO-ML-07 = 0.74 (ambang tinjau < 0.80)',
+        '3. Menyiapkan opsi koreksi Human-in-the-Loop',
+      ],
+      text: 'Frasa "paham dasar machine learning" bersifat umum tanpa nama algoritma atau proyek spesifik, sehingga keyakinannya 74% dan ditandai kuning agar kamu bisa mengoreksi atau mengonfirmasinya sendiri.',
+      card: {
+        title: 'ESCO-ML-07 • Perlu Ditinjau',
+        metric: '74% Keyakinan',
+        detail: 'Alternatif: Data Preprocessing & Feature Engineering atau Supervised ML Fundamentals.',
+      },
+      actions: [
+        { label: '✎ Buka Modal Koreksi ML', kind: 'koreksi', target: 'm4' },
+        { label: 'Lihat Jembatan Semantik', kind: 'nav', target: 'pemetaan' },
+      ],
+      source: 'Sumber: ESCO + SBERT · Kontrol penuh di pengguna',
+    };
   }
 
-  avatarSlot.innerHTML = renderMascotSVG({ size: 36, mood, idPrefix: 'fab-kara' });
-  tipEl.textContent = tip;
-  actionsEl.innerHTML = quick
-    .map((q) => `<button type="button" class="btn btn-soft btn-sm" data-kara-nav="${q.nav}">${q.label}</button>`)
-    .join('');
-  actionsEl.querySelectorAll('[data-kara-nav]').forEach((b) =>
-    b.addEventListener('click', () => {
-      document.getElementById('kara-popover').classList.remove('open');
-      navigate(b.dataset.karaNav);
+  if (q.includes('tanpa power bi') || q.includes('alternatif') || (q.includes('lowongan') && q.includes('tanpa'))) {
+    return {
+      trace: [
+        '1. Memfilter 6 lowongan aktif berdasarkan profil SKKNI-mu',
+        '2. Mengeliminasi lowongan dengan gap wajib Power BI',
+        '3. Menemukan 1 kecocokan terbaik berbasis SQL & BI Dasar',
+      ],
+      text: 'Jika belum menguasai Power BI, peluang terdekatmu ada di Product Analyst Intern (PT Bank Digital Nusantara) yang lebih menekankan SQL & dashboard produk, dengan gap utama di A/B Testing (+11%).',
+      card: {
+        title: 'Product Analyst Intern • PT Bank Digital Nusantara',
+        metric: '66% → 77% (+11%)',
+        detail: 'Cocok: SQL & BI Dashboard · Gap: A/B Testing (8 jam belajar mikro).',
+      },
+      actions: [
+        { label: 'Buka Detail & What-If ⚡', kind: 'job', target: 'job4' },
+        { label: 'Lihat Semua Lowongan', kind: 'nav', target: 'lowongan' },
+      ],
+      source: 'Sumber: Semantic Job Matching · 6 lowongan terindeks',
+    };
+  }
+
+  if (q.includes('simulasi') || q.includes('power bi') || q.includes('86') || q.includes('dampak') || q.includes('cepat')) {
+    return {
+      trace: [
+        '1. Membandingkan bobot 4 skill gap pada 3 lowongan teratas',
+        '2. Power BI (DAX & KPI) muncul di 3/3 rekomendasi utama',
+        '3. Menghitung proyeksi kenaikan skor (+8% kesiapan & +8% match)',
+      ],
+      text: 'Menutup gap Power BI (estimasi ±12 jam belajar mikro) adalah langkah berdampak tertinggi: skor kesiapanmu naik ke ' + Math.min(98, total + 8) + '% dan kecocokan Junior Data Analyst Intern melonjak dari 78% → 86%.',
+      card: {
+        title: 'Simulasi Dampak: Power BI (DAX & KPI)',
+        metric: `${total}% → ${Math.min(98, total + 8)}% (+8%)`,
+        detail: 'Berlaku langsung pada Beranda & 3 lowongan rekomendasi teratas.',
+      },
+      actions: [
+        { label: state.berandaSimPowerBI ? 'Reset Pratinjau Beranda' : '✦ Aktifkan Pratinjau di Beranda', kind: 'sim' },
+        { label: 'Buka What-If Lowongan ⚡', kind: 'job', target: 'job1' },
+      ],
+      source: 'Sumber: What-If Simulator · SKKNI-DA-02',
+    };
+  }
+
+  if (q.includes('verif') || q.includes('star') || q.includes('portofolio') || q.includes('link') || q.includes('draf')) {
+    return {
+      trace: [
+        '1. Memeriksa aturan Anti-Empty-Link Verifier',
+        '2. Validasi domain bukti (GitHub/Figma/Drive/Kaggle) + metrik STAR',
+        '3. Menemukan 2 draf otomatis dari CV_Afief_Amar_2026.pdf',
+      ],
+      text: 'Kariantara menolak tautan kosong/tidak valid sebagai "Draf — Belum Terverifikasi". Proyek mendapat lencana Terverifikasi hanya jika tautan bukti valid dan struktur STAR mencantumkan angka dampak terukur.',
+      card: {
+        title: 'Status Proof-of-Work Saat Ini',
+        metric: `${state.projects.length} Terverifikasi • ${state.cvDrafts.length} Draf CV`,
+        detail: 'Coba uji link kosong vs link GitHub langsung di modal STAR AI.',
+      },
+      actions: [
+        { label: '✨ Buka STAR AI & Verifier', kind: 'addproj' },
+        { label: 'Buka Portofolio', kind: 'nav', target: 'portofolio' },
+      ],
+      source: 'Sumber: Proof-of-Work Verifier · Format STAR',
+    };
+  }
+
+  if (q.includes('sbert') || q.includes('semantik') || q.includes('nusantara') || q.includes('78')) {
+    return {
+      trace: [
+        '1. Menyandikan kalimat pengalaman CV dengan Sentence-BERT',
+        '2. Menghitung cosine similarity terhadap standar SKKNI & ESCO',
+        '3. Menghasilkan pasangan bukti transparan (91% & 94%)',
+      ],
+      text: 'Sentence-BERT mencocokkan makna kontekstual, bukan sekadar kata kunci persis. Frasa "visualisasi dashboard di tugas kuliah" cocok 91% dengan syarat "Menyusun BI & Reporting KPI bisnis" di PT Nusantara Digital.',
+      card: {
+        title: 'Pasangan Semantik Tertinggi',
+        metric: '94% & 91% Cosine Match',
+        detail: 'Python & SQL (94%) · BI & Dashboard Kuliah (91%) · Gap: Power BI (−8%).',
+      },
+      actions: [
+        { label: 'Inspeksi XAI Lowongan ⚡', kind: 'job', target: 'job1' },
+        { label: 'Buka Jembatan Semantik', kind: 'nav', target: 'pemetaan' },
+      ],
+      source: 'Sumber: Sentence-BERT + SKKNI/ESCO',
+    };
+  }
+
+  if (q.includes('jadwal') || q.includes('mini-proyek') || q.includes('mini proyek')) {
+    return {
+      trace: [
+        '1. Mengecek jadwal belajar mikro minggu ini',
+        '2. Sesi tersisa: DAX & Visualisasi KPI (20 mnt) + Mini-Proyek Ritel (45 mnt)',
+      ],
+      text: 'Kamu sudah menyelesaikan 2 sesi minggu ini. Lanjutkan sesi 20 menit hari ini atau kerjakan Mini-Proyek Dashboard Ritel agar bisa langsung diklaim menjadi bukti karya terverifikasi.',
+      card: {
+        title: 'Rekomendasi Sesi Berikutnya',
+        metric: '20 mnt • Sela Kuliah',
+        detail: 'DAX & Visualisasi KPI Penjualan → Mini-Proyek retail_transactions_2026.csv.',
+      },
+      actions: [
+        { label: 'Buka Mini-Proyek Ritel', kind: 'miniproj', target: 'powerbi' },
+        { label: 'Atur Jadwal Kuliah', kind: 'schedule' },
+      ],
+      source: 'Sumber: Micro-Learning Planner',
+    };
+  }
+
+  return {
+    trace: [
+      `1. Membaca konteks aktif: ${VIEW_LABELS[state.view] || 'Beranda'}`,
+      `2. Menghitung 3 pilar: SKKNI (${skkni}/50), Karya (${pow}/35), Misi (${misi}/15)`,
+      '3. Menyusun langkah paling berdampak untuk Afief',
+    ],
+    text: `Skor kesiapan kerjamu saat ini ${total}% — dihitung transparan dari kompetensi SKKNI (${skkni}/50), bukti karya terverifikasi (${pow}/35), dan misi belajar mikro (${misi}/15). Langkah tercepat menaikkan skor adalah menutup gap Power BI (+8%).`,
+    card: {
+      title: 'Rincian Transparan Skor Kesiapan',
+      metric: `${total}% Total`,
+      detail: `SKKNI ${skkni}/50 · Bukti Karya ${pow}/35 · Misi Belajar ${misi}/15.`,
+    },
+    actions: [
+      { label: state.berandaSimPowerBI ? 'Reset Pratinjau Beranda' : '✦ Pratinjau Naik ke ' + Math.min(98, total + 8) + '%', kind: 'sim' },
+      { label: 'Tinjau 1 Skill Kuning (74%)', kind: 'koreksi', target: 'm4' },
+    ],
+    source: 'Sumber: Glass-Box Readiness Formula · Dapat diaudit',
+  };
+}
+
+function executeKaraAction(action) {
+  if (!action) return;
+  if (action.kind === 'nav') {
+    closeKaraDrawer();
+    navigate(action.target);
+  } else if (action.kind === 'sim') {
+    state.berandaSimPowerBI = !state.berandaSimPowerBI;
+    closeKaraDrawer();
+    if (state.view !== 'beranda') navigate('beranda');
+    else render();
+    showToast(state.berandaSimPowerBI ? '✦ Pratinjau simulasi AI aktif (+8% Power BI).' : 'Pratinjau simulasi direset.');
+  } else if (action.kind === 'job') {
+    closeKaraDrawer();
+    openJobDetailModal(action.target);
+  } else if (action.kind === 'koreksi') {
+    closeKaraDrawer();
+    openKoreksiDialog(action.target);
+  } else if (action.kind === 'addproj') {
+    closeKaraDrawer();
+    openTambahProyekModal();
+  } else if (action.kind === 'miniproj') {
+    closeKaraDrawer();
+    openMiniProjectModal(action.target || 'powerbi');
+  } else if (action.kind === 'schedule') {
+    closeKaraDrawer();
+    openScheduleModal();
+  }
+}
+
+function detectCanvasMode(rawQuery) {
+  const q = (rawQuery || '').toLowerCase();
+  if (q.includes('74') || q.includes('machine') || q.includes('koreksi') || q.includes('tinjau')) return 'koreksi';
+  if (q.includes('tanpa power bi') || q.includes('alternatif') || (q.includes('lowongan') && q.includes('tanpa')) || q.includes('nusantara')) return 'lowongan';
+  if (q.includes('verif') || q.includes('star') || q.includes('portofolio') || q.includes('link') || q.includes('draf')) return 'verif';
+  return 'skor';
+}
+
+function renderKaraCanvasContent() {
+  const { total, skkni, pow, misi } = getScoreBreakdown();
+  const mode = state.karaCanvasMode || 'skor';
+
+  if (mode === 'koreksi') {
+    const ml = state.mappings.find((m) => m.id === 'm4') || state.mappings[0];
+    return `
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div>
+          <span class="badge ${ml.status === 'edited' ? 'badge-brand' : 'badge-warning'}">${ml.status === 'edited' ? '✓ Sudah Disesuaikan Pengguna' : '⚠ Perlu Ditinjau • Cosine 0.74'}</span>
+          <h3 style="font-size:17px; color:var(--brand-900); margin-top:6px;">Inspektor Bukti Semantik (${ml.code})</h3>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" data-nav="pemetaan">Buka Pemetaan Skill →</button>
+      </div>
+
+      <div class="semantic-canvas" style="font-size:13.5px;">
+        "Saya biasa mengolah data penjualan pakai Python, bikin query SQL dasar, visualisasi dashboard di tugas kuliah, dan <span class="hl-phrase active" style="cursor:default;">${ml.phrase}</span>."
+      </div>
+
+      <div class="kara-gen-box">
+        <div class="row-between">
+          <strong style="font-size:12.5px; color:var(--brand-900);">Kenapa AI menandai kuning (74%)?</strong>
+          <span class="badge badge-neutral">Ambang valid &ge; 80%</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.5;">${ml.reason}</p>
+      </div>
+
+      <div class="stack-xs">
+        <div style="font-size:12px; font-weight:700; color:var(--brand-900);">Pilih standar ESCO yang paling akurat (Human-in-the-Loop):</div>
+        ${ml.alternatives
+          .map(
+            (alt) => `
+          <label class="radio-option">
+            <input type="radio" name="kara-canvas-alt" value="${alt}" ${state.karaSelectedAlt === alt ? 'checked' : ''} style="margin-top:2px;" />
+            <div>
+              <div style="font-size:13px; font-weight:700; color:var(--brand-900);">${alt}</div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">Sinkron otomatis ke Pemetaan Skill &amp; Skor Kesiapan (+2%)</div>
+            </div>
+          </label>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="row-between" style="margin-top:4px; flex-wrap:wrap;">
+        <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Sinkron langsung ke Pemetaan Skill</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-kara-apply-ml">✓ Simpan Koreksi Standar</button>
+      </div>
+    `;
+  }
+
+  if (mode === 'lowongan') {
+    const altJob = state.jobs.find((j) => j.id === 'job4') || state.jobs[0];
+    const topJob = state.jobs.find((j) => j.id === 'job1') || state.jobs[0];
+    return `
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-brand">✦ Perbandingan Semantik Lowongan</span>
+          <h3 style="font-size:17px; color:var(--brand-900); margin-top:6px;">Peluang Tanpa Power BI vs Target Utama</h3>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" data-nav="lowongan">Buka Semua Lowongan →</button>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="item-card card-brand-tint stack-sm">
+          <div class="row-between">
+            <span class="badge badge-navy">Alternatif Terbaik</span>
+            <span class="badge badge-success">${altJob.baseMatch}% → ${altJob.baseMatch + altJob.gaps[0].boost}%</span>
+          </div>
+          <div>
+            <div style="font-size:14.5px; font-weight:800; color:var(--brand-900);">${altJob.title}</div>
+            <div class="card-sub">${altJob.company} • ${altJob.salary}</div>
+          </div>
+          <div class="row-wrap">
+            ${altJob.matchedSkills.map((s) => `<span class="badge badge-brand">✓ ${s}</span>`).join('')}
+            <span class="badge badge-warning">Gap: ${altJob.gaps[0].name.split(' (')[0]}</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); line-height:1.45;">Tidak mensyaratkan Power BI; fokus pada SQL &amp; analitik funnel produk.</p>
+          <button type="button" class="btn btn-primary btn-sm btn-full" data-open-job-modal="${altJob.id}">Buka What-If (+${altJob.gaps[0].boost}%) ⚡</button>
+        </div>
+
+        <div class="item-card stack-sm">
+          <div class="row-between">
+            <span class="badge badge-neutral">Target Utama #1</span>
+            <span class="badge badge-success">${topJob.baseMatch}% → ${topJob.baseMatch + topJob.gaps[0].boost}%</span>
+          </div>
+          <div>
+            <div style="font-size:14.5px; font-weight:800; color:var(--brand-900);">${topJob.title}</div>
+            <div class="card-sub">${topJob.company} • ${topJob.salary}</div>
+          </div>
+          <div class="row-wrap">
+            ${topJob.matchedSkills.map((s) => `<span class="badge badge-brand">✓ ${s}</span>`).join('')}
+            <span class="badge badge-warning">Gap: Power BI</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); line-height:1.45;">Skor awal tertinggi (78%), naik ke 86% setelah menutup gap Power BI (±12 jam).</p>
+          <button type="button" class="btn btn-soft btn-sm btn-full" data-open-job-modal="${topJob.id}">Buka What-If (+${topJob.gaps[0].boost}%) ⚡</button>
+        </div>
+      </div>
+    `;
+  }
+
+  if (mode === 'verif') {
+    return `
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-success">✓ Anti-Empty-Link Guardrail</span>
+          <h3 style="font-size:17px; color:var(--brand-900); margin-top:6px;">Audit Verifikasi Proof-of-Work (STAR)</h3>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" data-nav="portofolio">Buka Portofolio →</button>
+      </div>
+
+      <div class="stack-xs">
+        <div class="kara-gen-box">
+          <div class="row-between"><strong style="font-size:13px; color:var(--brand-900);">1. Validasi Domain Bukti Publik</strong><span class="badge badge-success">Wajib</span></div>
+          <div style="font-size:12px; color:var(--text-secondary);">Hanya tautan publik valid (GitHub, Figma, Google Drive, Kaggle, Notion) yang lolos. Tautan kosong/tidak valid otomatis ditolak sebagai <strong>Draf — Belum Terverifikasi</strong>.</div>
+        </div>
+        <div class="kara-gen-box">
+          <div class="row-between"><strong style="font-size:13px; color:var(--brand-900);">2. Struktur STAR &amp; Metrik Terukur</strong><span class="badge badge-success">Wajib</span></div>
+          <div style="font-size:12px; color:var(--text-secondary);">Catatan santai proyek kuliah diubah ke format Konteks–Peran–Hasil dengan angka dampak terukur (contoh: 12.000 baris, hemat waktu 65%).</div>
+        </div>
+        <div class="kara-gen-box">
+          <div class="row-between"><strong style="font-size:13px; color:var(--brand-900);">3. Status Portofolio Afief Saat Ini</strong><span class="badge badge-brand">${state.projects.length} Valid • ${state.cvDrafts.length} Draf</span></div>
+          <div style="font-size:12px; color:var(--text-secondary);">Masih ada ${state.cvDrafts.length} proyek terdeteksi dari CV_Afief_Amar_2026.pdf yang bisa langsung dilengkapi tautannya.</div>
+        </div>
+      </div>
+
+      <div class="row-between" style="flex-wrap:wrap;">
+        <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Coba tes link kosong vs link GitHub langsung</span>
+        <button type="button" class="btn btn-primary btn-sm" data-open-add-proj="true">✨ Buka Modal STAR AI &amp; Verifier</button>
+      </div>
+    `;
+  }
+
+  // Default: 'skor' — Live Readiness Auditor & Interactive What-If Simulator
+  const boostPbi = state.karaCanvasSim.powerbi ? 8 : 0;
+  const boostAb = state.karaCanvasSim.abtesting ? 5 : 0;
+  const boostMl = state.karaCanvasSim.mlvalid ? 2 : 0;
+  const totalBoost = boostPbi + boostAb + boostMl;
+  const projected = Math.min(98, total + totalBoost);
+
+  return `
+    <div class="row-between" style="flex-wrap:wrap;">
+      <div>
+        <span class="badge badge-brand">✦ Glass-Box Readiness Auditor</span>
+        <h3 style="font-size:17px; color:var(--brand-900); margin-top:6px;">Simulasi Kesiapan Karier Interaktif</h3>
+      </div>
+      <span class="badge ${totalBoost > 0 ? 'badge-success' : 'badge-neutral'}">
+        ${totalBoost > 0 ? `Proyeksi: ${total}% → ${projected}% (+${totalBoost}%)` : `Skor Aktual: ${total}%`}
+      </span>
+    </div>
+
+    <div class="grid-2" style="align-items:center;">
+      <div class="kara-gen-box" style="align-items:center; text-align:center; padding:14px;">
+        ${renderGaugeSVG(projected)}
+        <div style="font-size:11.5px; color:var(--text-secondary); margin-top:4px;">
+          SKKNI <strong>${skkni}/50</strong> · Karya <strong>${pow}/35</strong> · Misi <strong>${misi}/15</strong>
+        </div>
+      </div>
+
+      <div class="stack-xs">
+        <div style="font-size:12px; font-weight:700; color:var(--brand-900);">Aktifkan skenario What-If untuk menguji dampaknya:</div>
+        <label class="kara-sim-toggle ${state.karaCanvasSim.powerbi ? 'on' : ''}">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <input type="checkbox" data-kara-sim="powerbi" ${state.karaCanvasSim.powerbi ? 'checked' : ''} />
+            <div>
+              <div style="font-size:13px; font-weight:700; color:var(--brand-900);">Tutup Gap Power BI (DAX)</div>
+              <div style="font-size:11px; color:var(--text-secondary);">±12 jam • Dipakai 3/3 lowongan utama</div>
+            </div>
+          </div>
+          <span class="badge badge-success">+8%</span>
+        </label>
+
+        <label class="kara-sim-toggle ${state.karaCanvasSim.abtesting ? 'on' : ''}">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <input type="checkbox" data-kara-sim="abtesting" ${state.karaCanvasSim.abtesting ? 'checked' : ''} />
+            <div>
+              <div style="font-size:13px; font-weight:700; color:var(--brand-900);">Pelajari A/B Testing Dasar</div>
+              <div style="font-size:11px; color:var(--text-secondary);">±8 jam • Kunci Product Analyst Intern</div>
+            </div>
+          </div>
+          <span class="badge badge-brand">+5%</span>
+        </label>
+
+        <label class="kara-sim-toggle ${state.karaCanvasSim.mlvalid ? 'on' : ''}">
+          <div style="display:flex; align-items:center; gap:9px;">
+            <input type="checkbox" data-kara-sim="mlvalid" ${state.karaCanvasSim.mlvalid ? 'checked' : ''} />
+            <div>
+              <div style="font-size:13px; font-weight:700; color:var(--brand-900);">Validasi Skill Kuning ML (74%)</div>
+              <div style="font-size:11px; color:var(--text-secondary);">1 menit • Koreksi Human-in-the-Loop</div>
+            </div>
+          </div>
+          <span class="badge badge-accent">+2%</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="row-between" style="flex-wrap:wrap; padding-top:4px; border-top:1px solid var(--border);">
+      <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Sinkron 1-klik ke Beranda &amp; Lowongan</span>
+      <div class="row-wrap">
+        <button type="button" class="btn btn-soft btn-sm" data-open-job-modal="job1">Detail What-If Lowongan</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-kara-sync-beranda">✦ Terapkan Pratinjau ke Beranda</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderKaraPage() {
+  const { total } = getScoreBreakdown();
+  if (!state.karaHistory.length) {
+    state.karaHistory.push({
+      role: 'ai',
+      canvas: 'skor',
+      payload: buildKaraResponse('skor'),
+    });
+  }
+
+  const canvasTabs = [
+    { key: 'skor', label: 'Skor & Simulasi' },
+    { key: 'koreksi', label: 'Koreksi 74%' },
+    { key: 'lowongan', label: 'Lowongan' },
+    { key: 'verif', label: 'STAR Verifier' },
+  ];
+
+  const scopePrompts = {
+    Semua: [`Kenapa skor kesiapan saya ${total}%?`, 'Lowongan terbaik tanpa Power BI', 'Kenapa Machine Learning cuma 74%?'],
+    SKKNI: ['Kenapa Machine Learning cuma 74%?', 'Cara kerja SBERT memetakan CV'],
+    Lowongan: ['Lowongan terbaik tanpa Power BI', 'Simulasikan dampak tutup gap Power BI'],
+    Portofolio: ['Bagaimana AI memverifikasi link karya?', 'Cek draf proyek dari CV'],
+  };
+  const chips = scopePrompts[state.karaScope] || scopePrompts.Semua;
+
+  return `
+    <div class="stack-md">
+      <div class="row-between" style="flex-wrap:wrap;">
+        <div>
+          <h2 style="font-size:20px; color:var(--brand-900);">Kara Copilot</h2>
+          <p class="card-sub">Ruang kerja AI dua panel — tanya di kiri, simulasi &amp; audit bukti secara langsung di Kanvas kanan.</p>
+        </div>
+        <div class="row-wrap">
+          <span class="badge badge-brand">✦ Split AI Workspace</span>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-kara-page-reset">Reset Sesi</button>
+        </div>
+      </div>
+
+      <div class="kara-page-grid">
+        <!-- LEFT PANEL: Clean Conversational Thread -->
+        <section class="card kara-chat-shell">
+          <div class="kara-chat-shell-head">
+            <div style="display:flex; align-items:center; gap:9px;">
+              ${renderMascotSVG({ size: 34, mood: state.berandaSimPowerBI ? 'celebrate' : 'happy', idPrefix: 'page-kara' })}
+              <div>
+                <div style="font-size:13.5px; font-weight:800; color:var(--brand-900);">Percakapan Kara</div>
+                <div style="font-size:11px; color:var(--text-secondary);">Explainable AI • Terhubung CV &amp; SKKNI</div>
+              </div>
+            </div>
+            <span class="badge badge-success">✓ Aktif</span>
+          </div>
+
+          <div id="kara-page-messages" class="kara-page-messages" aria-live="polite">
+            ${state.karaHistory
+              .map((item, idx) => {
+                if (item.role === 'user') {
+                  return `<div class="kara-msg user"><div class="kara-bubble-user">${item.text}</div></div>`;
+                }
+                const p = item.payload;
+                const targetCanvas = item.canvas || 'skor';
+                const canvasLabel = canvasTabs.find((t) => t.key === targetCanvas)?.label || 'Kanvas';
+                return `
+                  <div class="kara-msg ai">
+                    <div class="kara-card-ai">
+                      <details class="kara-trace-details">
+                        <summary><span>✦ ${p.trace.length} langkah penalaran AI</span><span>▾</span></summary>
+                        <div class="kara-trace-list">
+                          ${p.trace.map((st) => `<div>${st}</div>`).join('')}
+                        </div>
+                      </details>
+                      <p style="font-size:13px; color:var(--text-primary); line-height:1.55;">${p.text}</p>
+                      <button type="button" class="kara-canvas-link" data-kara-set-canvas="${targetCanvas}">
+                        <span>→ Ditampilkan di Kanvas: ${canvasLabel}</span>
+                      </button>
+                      <div class="kara-source-foot">
+                        <span>${p.source}</span>
+                        <span>✓ Explainable</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <div class="kara-page-foot">
+            <div class="kara-scope-row">
+              <span style="font-size:11px; font-weight:700; color:var(--text-muted);">Fokus:</span>
+              ${['Semua', 'SKKNI', 'Lowongan', 'Portofolio']
+                .map((sc) => `<button type="button" class="kara-scope-pill ${state.karaScope === sc ? 'active' : ''}" data-kara-scope="${sc}">${sc}</button>`)
+                .join('')}
+            </div>
+            <div class="kara-prompt-chips">
+              ${chips.map((pr) => `<button type="button" class="kara-chip" data-kara-chip="${pr}">${pr}</button>`).join('')}
+            </div>
+            <form id="kara-page-form" class="kara-input-row">
+              <input id="kara-page-input" type="text" class="kara-chat-input" placeholder="Tanya skor, lowongan tanpa Power BI, koreksi 74%..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary btn-sm" style="padding:9px 15px;">Kirim</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: Live Interactive AI Canvas (Single-Focus) -->
+        <section class="card kara-canvas-shell" aria-label="Kanvas Analisis Kara">
+          <div class="kara-canvas-head">
+            <div>
+              <div class="card-label" style="color:var(--brand-900);">Kanvas Analisis Kara</div>
+              <div class="card-sub">Pratinjau &amp; simulasi langsung yang berubah mengikuti percakapan</div>
+            </div>
+            <span class="badge badge-neutral" style="font-size:11px;">CV_Afief_Amar_2026.pdf</span>
+          </div>
+
+          <div class="kara-canvas-tabs" role="tablist">
+            ${canvasTabs
+              .map(
+                (t) =>
+                  `<button type="button" class="chip-btn ${state.karaCanvasMode === t.key ? 'selected' : ''}" data-kara-set-canvas="${t.key}" style="padding:5px 11px; font-size:11.5px;">${t.label}</button>`
+              )
+              .join('')}
+          </div>
+
+          <div class="kara-canvas-body">
+            ${renderKaraCanvasContent()}
+          </div>
+        </section>
+      </div>
+    </div>
+  `;
+}
+
+function sendKaraPrompt(text) {
+  const clean = (text || '').trim();
+  if (!clean) return;
+  const mode = detectCanvasMode(clean);
+  state.karaCanvasMode = mode;
+  if (clean.toLowerCase().includes('power bi') || clean.toLowerCase().includes('simulasi')) {
+    state.karaCanvasSim.powerbi = true;
+  }
+  state.karaHistory.push({ role: 'user', text: clean });
+  state.karaHistory.push({ role: 'ai', canvas: mode, payload: buildKaraResponse(clean) });
+  if (state.view !== 'kara') navigate('kara');
+  else render();
+}
+
+function openKaraDrawer(initialPrompt) {
+  if (initialPrompt) {
+    const mode = detectCanvasMode(initialPrompt);
+    state.karaCanvasMode = mode;
+    state.karaHistory.push({ role: 'user', text: initialPrompt.trim() });
+    state.karaHistory.push({ role: 'ai', canvas: mode, payload: buildKaraResponse(initialPrompt) });
+  }
+  navigate('kara');
+}
+
+function closeKaraDrawer() {
+  state.karaDrawerOpen = false;
+}
+
+function renderCommandPalette(query = '') {
+  const body = document.getElementById('cmd-body');
+  if (!body) return;
+  const q = query.trim();
+  const aiResp = q ? buildKaraResponse(q) : null;
+  const quickCommands = [
+    { label: 'Kenapa skor kesiapan saya 72%?', sub: 'Tanya Kara Copilot • Rincian 3 pilar SKKNI', action: () => { document.getElementById('modal-cmd')?.close(); openKaraDrawer('Kenapa skor kesiapan saya 72%?'); } },
+    { label: 'Simulasikan dampak tutup gap Power BI (+8%)', sub: 'Aksi Langsung • Pratinjau gauge di Beranda', action: () => { document.getElementById('modal-cmd')?.close(); executeKaraAction({ kind: 'sim' }); } },
+    { label: 'Cari lowongan terbaik tanpa Power BI', sub: 'Semantic Match • Product Analyst Intern (66% → 77%)', action: () => { document.getElementById('modal-cmd')?.close(); openJobDetailModal('job4'); } },
+    { label: 'Koreksi skill Machine Learning (74%)', sub: 'Human-in-the-Loop • ESCO-ML-07', action: () => { document.getElementById('modal-cmd')?.close(); openKoreksiDialog('m4'); } },
+    { label: 'Uji Verifikasi Portofolio (STAR AI)', sub: 'Proof-of-Work • Anti-Empty-Link Verifier', action: () => { document.getElementById('modal-cmd')?.close(); openTambahProyekModal(); } },
+  ];
+
+  body.innerHTML = `
+    ${
+      aiResp
+        ? `
+      <div class="cmd-ai-answer">
+        <div class="row-between">
+          <span class="badge badge-brand">✦ Jawaban Cepat Kara</span>
+          <span style="font-size:11px; color:var(--text-muted); font-weight:600;">${aiResp.source}</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-primary); line-height:1.5;">${aiResp.text}</p>
+        <div class="row-wrap">
+          ${aiResp.actions
+            .map((act, i) => `<button type="button" class="btn ${i === 0 ? 'btn-primary' : 'btn-soft'} btn-sm" data-cmd-ai-act="${i}">${act.label}</button>`)
+            .join('')}
+          <button type="button" class="btn btn-outline btn-sm" id="btn-cmd-continue-kara">Lanjut di Kara Copilot →</button>
+        </div>
+      </div>
+    `
+        : ''
+    }
+    <div style="font-size:11px; font-weight:700; color:var(--text-muted); letter-spacing:0.04em; text-transform:uppercase;">Perintah &amp; Pertanyaan Cerdas</div>
+    <div class="stack-xs">
+      ${quickCommands
+        .map(
+          (c, idx) => `
+        <button type="button" class="cmd-item" data-cmd-quick="${idx}">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:var(--brand-900);">${c.label}</div>
+            <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">${c.sub}</div>
+          </div>
+          <span style="font-size:12px; color:var(--brand-600); font-weight:700;">↵</span>
+        </button>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+
+  if (aiResp) {
+    body.querySelectorAll('[data-cmd-ai-act]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const act = aiResp.actions[Number(btn.dataset.cmdAiAct)];
+        document.getElementById('modal-cmd')?.close();
+        executeKaraAction(act);
+      })
+    );
+    body.querySelector('#btn-cmd-continue-kara')?.addEventListener('click', () => {
+      document.getElementById('modal-cmd')?.close();
+      openKaraDrawer(q);
+    });
+  }
+
+  body.querySelectorAll('[data-cmd-quick]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      quickCommands[Number(btn.dataset.cmdQuick)]?.action();
     })
   );
 }
 
+function openCommandBar(initialQuery = '') {
+  closeTopbarDropdowns();
+  const dialog = document.getElementById('modal-cmd');
+  const input = document.getElementById('cmd-input');
+  if (!dialog || !input) return;
+  input.value = initialQuery;
+  renderCommandPalette(initialQuery);
+  if (!dialog.open) dialog.showModal();
+  setTimeout(() => input.focus(), 30);
+}
+
+function updateKaraCompanion() {
+  // Kara Copilot is now a dedicated full-page view in the sidebar
+}
+
 function render() {
   updateGlobalIndicators();
-  updateKaraCompanion();
   const root = document.getElementById('view-root');
   if (state.view === 'beranda') root.innerHTML = renderBeranda();
   else if (state.view === 'pemetaan') root.innerHTML = renderPemetaan();
   else if (state.view === 'lowongan') root.innerHTML = renderLowongan();
   else if (state.view === 'skillgap') root.innerHTML = renderSkillGap();
   else if (state.view === 'portofolio') root.innerHTML = renderPortofolio();
+  else if (state.view === 'kara') root.innerHTML = renderKaraPage();
   else if (state.view === 'settings') root.innerHTML = renderSettings();
 
   root.querySelectorAll('[data-nav]').forEach((el) => el.addEventListener('click', () => navigate(el.dataset.nav)));
+  root.querySelectorAll('[data-hl-map]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-edit-mapping]')) return;
+      state.selectedMappingId = el.dataset.hlMap;
+      render();
+    })
+  );
   root.querySelectorAll('[data-edit-mapping]').forEach((el) => el.addEventListener('click', () => openKoreksiDialog(el.dataset.editMapping)));
   root.querySelectorAll('[data-open-pemetaan-modal]').forEach((el) => el.addEventListener('click', () => openPemetaanInputModal()));
   root.querySelectorAll('[data-open-job-modal]').forEach((el) => el.addEventListener('click', () => openJobDetailModal(el.dataset.openJobModal)));
   root.querySelectorAll('[data-open-add-proj]').forEach((el) => el.addEventListener('click', () => openTambahProyekModal()));
   root.querySelector('#btn-beranda-add-proj')?.addEventListener('click', () => openTambahProyekModal());
+  root.querySelector('#btn-toggle-beranda-sim')?.addEventListener('click', () => {
+    state.berandaSimPowerBI = !state.berandaSimPowerBI;
+    showToast(state.berandaSimPowerBI ? '✦ Pratinjau simulasi AI aktif: kesiapan naik +8%!' : 'Pratinjau simulasi AI direset.');
+    render();
+  });
+  root.querySelector('#btn-reset-beranda-sim')?.addEventListener('click', () => {
+    state.berandaSimPowerBI = false;
+    showToast('Pratinjau simulasi AI direset.');
+    render();
+  });
   root.querySelectorAll('[data-open-qr]').forEach((el) => el.addEventListener('click', () => openQrDialog(el.dataset.openQr)));
 
   root.querySelectorAll('[data-skill-filter]').forEach((el) =>
@@ -2325,6 +3192,66 @@ function render() {
     })
   );
 
+  // Kara Copilot Page interactions
+  root.querySelectorAll('[data-kara-set-canvas]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.karaCanvasMode = btn.dataset.karaSetCanvas;
+      render();
+    })
+  );
+  root.querySelectorAll('[data-kara-scope]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.karaScope = btn.dataset.karaScope;
+      render();
+    })
+  );
+  root.querySelectorAll('[data-kara-sim]').forEach((chk) =>
+    chk.addEventListener('change', () => {
+      state.karaCanvasSim[chk.dataset.karaSim] = chk.checked;
+      render();
+    })
+  );
+  root.querySelector('#btn-kara-sync-beranda')?.addEventListener('click', () => {
+    state.berandaSimPowerBI = true;
+    state.karaCanvasSim.powerbi = true;
+    showToast('✦ Pratinjau simulasi diterapkan ke Beranda (+8%)!');
+    navigate('beranda');
+  });
+  root.querySelectorAll('input[name="kara-canvas-alt"]').forEach((rad) =>
+    rad.addEventListener('change', () => {
+      state.karaSelectedAlt = rad.value;
+    })
+  );
+  root.querySelector('#btn-kara-apply-ml')?.addEventListener('click', () => {
+    const ml = state.mappings.find((m) => m.id === 'm4');
+    if (ml) {
+      ml.standard = state.karaSelectedAlt || ml.standard;
+      ml.status = 'edited';
+      ml.confidence = 100;
+      showToast(`✓ Standar ESCO diperbarui ke "${ml.standard}" (+2% SKKNI)!`);
+      render();
+    }
+  });
+  root.querySelectorAll('[data-kara-chip]').forEach((btn) =>
+    btn.addEventListener('click', () => sendKaraPrompt(btn.dataset.karaChip))
+  );
+  root.querySelector('#btn-kara-page-reset')?.addEventListener('click', () => {
+    state.karaHistory = [];
+    state.karaCanvasMode = 'skor';
+    state.karaCanvasSim = { powerbi: false, abtesting: false, mlvalid: false };
+    showToast('Sesi Kara Copilot direset.');
+    render();
+  });
+  root.querySelector('#kara-page-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = root.querySelector('#kara-page-input');
+    if (inp && inp.value.trim()) {
+      sendKaraPrompt(inp.value);
+    }
+  });
+  const karaMsgs = root.querySelector('#kara-page-messages');
+  if (karaMsgs) karaMsgs.scrollTop = karaMsgs.scrollHeight;
+
   // Settings page interactions
   root.querySelectorAll('[data-toggle-setting]').forEach((el) =>
     el.addEventListener('click', () => {
@@ -2387,7 +3314,7 @@ document.getElementById('btn-open-logout')?.addEventListener('click', () => {
 });
 document.getElementById('btn-confirm-logout')?.addEventListener('click', () => {
   document.getElementById('modal-logout')?.close();
-  showToast('✓ Sesi berhasil keluar (Mode Demo Prototipe).');
+  window.location.href = 'index.html';
 });
 document.getElementById('btn-quick-add')?.addEventListener('click', () => openTambahProyekModal());
 
@@ -2430,15 +3357,20 @@ document.addEventListener('click', (e) => {
   if (closeId) document.getElementById(closeId)?.close();
 });
 
-// Global Search
-document.getElementById('global-search')?.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    const q = e.target.value.toLowerCase();
-    if (q.includes('power') || q.includes('gap')) navigate('skillgap');
-    else if (q.includes('portofolio') || q.includes('proyek')) navigate('portofolio');
-    else if (q.includes('skkni') || q.includes('skill')) navigate('pemetaan');
-    else navigate('lowongan');
+// Global Smart Command Bar (⌘K)
+const globalSearchEl = document.getElementById('global-search');
+globalSearchEl?.addEventListener('focus', () => {
+  openCommandBar(globalSearchEl.value);
+  globalSearchEl.blur();
+});
+document.getElementById('btn-open-cmd')?.addEventListener('click', () => openCommandBar(''));
+document.getElementById('cmd-input')?.addEventListener('input', (e) => renderCommandPalette(e.target.value));
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openCommandBar('');
   }
+  if (e.key === 'Escape' && state.karaDrawerOpen) closeKaraDrawer();
 });
 
 // Light-dismiss fallback for <dialog closedby="any">
@@ -2454,16 +3386,29 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   });
 }
 
-// Kara Floating Popover
-const karaFab = document.getElementById('btn-kara-fab');
-const karaPop = document.getElementById('kara-popover');
-karaFab?.addEventListener('click', () => {
-  const open = karaPop.classList.toggle('open');
-  karaFab.setAttribute('aria-expanded', String(open));
+// Kara Copilot Side Drawer Wiring
+document.getElementById('btn-kara-fab')?.addEventListener('click', () => {
+  if (state.karaDrawerOpen) closeKaraDrawer();
+  else openKaraDrawer();
 });
-document.getElementById('btn-close-kara')?.addEventListener('click', () => {
-  karaPop.classList.remove('open');
-  karaFab.setAttribute('aria-expanded', 'false');
+document.getElementById('btn-topbar-kara')?.addEventListener('click', () => {
+  if (state.karaDrawerOpen) closeKaraDrawer();
+  else openKaraDrawer();
+});
+document.getElementById('btn-close-kara')?.addEventListener('click', () => closeKaraDrawer());
+document.getElementById('kara-backdrop')?.addEventListener('click', () => closeKaraDrawer());
+document.getElementById('btn-kara-reset')?.addEventListener('click', () => {
+  state.karaHistory = [];
+  renderKaraDrawer();
+  showToast('Percakapan Kara Copilot direset.');
+});
+document.getElementById('kara-chat-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('kara-chat-input');
+  if (inp && inp.value.trim()) {
+    sendKaraPrompt(inp.value);
+    inp.value = '';
+  }
 });
 
 initMascotEyeTracking();

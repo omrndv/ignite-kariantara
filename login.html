@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — Kariantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- Left: Calm Login Form -->
+    <main class="auth-left">
+      <div class="auth-header">
+        <a href="index.html" class="brand">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1E3993" />
+            <path d="M10 9V23M10 16L20 9.5M14.5 13.5L21.5 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Kariantara</span>
+        </a>
+        <a href="index.html" class="back-link">
+          <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Beranda utama</span>
+        </a>
+      </div>
+
+      <div class="auth-form-wrap">
+        <div>
+          <h1 class="auth-h1" id="form-heading">Masuk ke Kariantara</h1>
+          <p class="auth-sub" id="form-sub">Lanjutkan pemetaan kompetensi SKKNI dan pantau progres kesiapan kariermu.</p>
+        </div>
+
+        <div id="reset-banner" class="info-banner" role="status">
+          Tautan atur ulang kata sandi telah dikirim ke email kampusmu.
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="field-stack" novalidate>
+          <div>
+            <label class="field-label" for="login-email">Email kampus</label>
+            <input id="login-email" type="email" class="input" value="afief.amar@student.ac.id" autocomplete="email" required />
+          </div>
+
+          <div id="pw-group">
+            <div class="field-label">
+              <label for="login-pw">Kata sandi</label>
+              <button type="button" class="inline-link" id="btn-forgot">Lupa kata sandi</button>
+            </div>
+            <div class="input-wrap">
+              <input id="login-pw" type="password" class="input" value="••••••••••" autocomplete="current-password" required style="padding-right:42px;" />
+              <button type="button" class="pw-toggle" id="btn-toggle-pw" aria-label="Tampilkan kata sandi">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="btn-submit">Masuk ke aplikasi</button>
+        </form>
+
+        <div class="divider">atau</div>
+
+        <a href="app.html" class="btn btn-secondary btn-full">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Masuk dengan akun Google kampus</span>
+        </a>
+
+        <p class="auth-switch">
+          Belum punya akun? <a href="register.html" class="inline-link">Daftar sekarang</a>
+        </p>
+      </div>
+
+      <div class="auth-footer">Kariantara · Tim Waktunya Tampil · IGNITE 2026</div>
+    </main>
+
+    <!-- Right: Quiet Product Proof Panel -->
+    <aside class="auth-right" aria-label="Ringkasan fitur Kariantara">
+      <div class="showcase-box">
+        <div>
+          <span class="mono" style="font-size:12px; color:var(--accent);">SKKNI · KBJI · ESCO</span>
+          <h2 style="font-size:24px; font-weight:500; letter-spacing:-0.02em; margin-top:8px;">
+            Satu tempat untuk memetakan kompetensi dan membuktikan karya
+          </h2>
+        </div>
+
+        <div class="showcase-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-secondary);">
+            <span>Profil terpetakan · Afief Amar</span>
+            <span class="mono">72% siap kerja</span>
+          </div>
+          <div class="sc-row">
+            <span>BI &amp; Data Visualization</span>
+            <span class="tag tag-pos mono">SKKNI · 96%</span>
+          </div>
+          <div class="sc-row">
+            <span>SQL Querying &amp; Relational DB</span>
+            <span class="tag tag-pos mono">SKKNI · 94%</span>
+          </div>
+          <div class="sc-row">
+            <span>Supervised ML Fundamentals</span>
+            <span class="tag tag-warn mono">74% tinjau</span>
+          </div>
+        </div>
+
+        <p style="font-size:13px; color:var(--ink-muted);">
+          Setiap skor kecocokan lowongan dilengkapi alasan per kalimat dan kendali koreksi langsung oleh pengguna.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const pwInput = document.getElementById('login-pw');
+    const toggleBtn = document.getElementById('btn-toggle-pw');
+    const forgotBtn = document.getElementById('btn-forgot');
+    const pwGroup = document.getElementById('pw-group');
+    const heading = document.getElementById('form-heading');
+    const sub = document.getElementById('form-sub');
+    const submitBtn = document.getElementById('btn-submit');
+    const banner = document.getElementById('reset-banner');
+    let forgotMode = false;
+
+    toggleBtn?.addEventListener('click', () => {
+      const hidden = pwInput.type === 'password';
+      pwInput.type = hidden ? 'text' : 'password';
+      toggleBtn.setAttribute('aria-label', hidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    });
+
+    forgotBtn?.addEventListener('click', () => {
+      forgotMode = !forgotMode;
+      if (forgotMode) {
+        heading.textContent = 'Atur ulang kata sandi';
+        sub.textContent = 'Masukkan email kampusmu untuk menerima tautan pemulihan.';
+        pwGroup.style.display = 'none';
+        submitBtn.textContent = 'Kirim tautan pemulihan';
+      }
+    });
+
+    document.getElementById('login-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (forgotMode) {
+        banner.classList.add('show');
+        forgotMode = false;
+        heading.textContent = 'Masuk ke Kariantara';
+        sub.textContent = 'Lanjutkan pemetaan kompetensi SKKNI dan pantau progres kesiapan kariermu.';
+        pwGroup.style.display = 'block';
+        submitBtn.textContent = 'Masuk ke aplikasi';
+        return;
+      }
+      window.location.href = 'app.html';
+    });
+  </script>
+</body>
+</html>

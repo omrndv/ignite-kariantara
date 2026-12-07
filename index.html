@@ -1,292 +1,500 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-type="software">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kariantara — Pemetaan Kompetensi & Kesiapan Karier</title>
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <title>Kariantara — Pemetaan kompetensi dan kesiapan karier mahasiswa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Navigation Sidebar -->
-    <aside class="sidebar" aria-label="Navigasi Utama">
-      <div class="brand-lockup">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="32" height="32" rx="9" fill="url(#kBrandGrad)" />
-            <path d="M10 8V24M10 16L20.5 8.5M14.5 13L22 24" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="22.5" cy="9" r="2.7" fill="#FDB800" />
-            <defs>
-              <linearGradient id="kBrandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#2563EA" />
-                <stop offset="1" stop-color="#0B1F5C" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <span class="brand-name">KARIANTARA</span>
-      </div>
+  <!-- Quiet Flat Navigation (64px) -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1E3993" />
+          <path d="M10 9V23M10 16L20 9.5M14.5 13.5L21.5 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Kariantara</span>
+      </a>
 
-      <div class="nav-group-label">MENU UTAMA</div>
-      <nav class="nav-list" role="tablist" aria-label="Menu Utama">
-        <button class="nav-item active" data-view="beranda" role="tab" aria-selected="true">
-          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Beranda</span>
-        </button>
-        <button class="nav-item" data-view="pemetaan" role="tab" aria-selected="false">
-          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-          <span>Pemetaan Skill</span>
-          <span class="nav-count" id="nav-review-pill">1</span>
-        </button>
-        <button class="nav-item" data-view="lowongan" role="tab" aria-selected="false">
-          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          <span>Lowongan</span>
-        </button>
-        <button class="nav-item" data-view="skillgap" role="tab" aria-selected="false">
-          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-          <span>Skill Gap</span>
-        </button>
-        <button class="nav-item" data-view="portofolio" role="tab" aria-selected="false">
-          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span>Portofolio</span>
-        </button>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#standar">Standar</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#pertanyaan">Pertanyaan</a>
       </nav>
 
-      <!-- Bottom Settings & Logout Menu -->
-      <div class="sidebar-footer">
-        <div class="nav-group-label" style="margin-bottom:6px;">SETTINGS</div>
-        <div class="settings-nav">
-          <button type="button" class="nav-item" id="btn-open-settings" data-view="settings" role="tab" aria-selected="false">
-            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>Settings</span>
-          </button>
-          <button type="button" class="nav-item nav-logout" id="btn-open-logout">
-            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span>Logout</span>
-          </button>
-        </div>
+      <div class="nav-end">
+        <a href="login.html" class="nav-login">Masuk</a>
+        <a href="app.html" class="btn btn-primary btn-nav">Buka aplikasi</a>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <!-- Main Workspace -->
-    <div class="main-area">
-      <header class="topbar">
-        <div class="search-wrap">
-          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="global-search" type="search" class="search-input" placeholder="Cari lowongan, kompetensi SKKNI, atau proyek..." aria-label="Pencarian cepat" />
+  <main id="top">
+    <!-- HERO: Asymmetric Split (Left calm copy, Right solid interactive product window) -->
+    <section class="hero">
+      <div class="wrap hero-grid enter">
+        <div class="hero-copy">
+          <h1 class="hero-h1">Terjemahkan pengalaman kuliah ke standar industri</h1>
+          <p class="hero-sub">
+            Kariantara memetakan proyek mata kuliah dan organisasi mahasiswa ke standar SKKNI dan ESCO, menjelaskan kecocokan lowongan per kalimat, serta menyusun bukti karya yang bisa diverifikasi perekrut.
+          </p>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-primary">
+              <span>Mulai pemetaan</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a href="#cara-kerja" class="btn btn-secondary">Lihat cara kerja</a>
+          </div>
+          <div class="hero-fact">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Mengacu standar SKKNI Kemnaker, KBJI BPS, dan ESCO</span>
+          </div>
         </div>
 
-        <div class="topbar-right">
-          <!-- Interactive Notification Button + Dropdown -->
-          <div class="dropdown-anchor">
-            <button type="button" class="icon-btn" id="btn-notif" aria-expanded="false" aria-controls="notif-dropdown" title="Notifikasi" aria-label="Notifikasi">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span class="unread-dot" id="notif-unread-dot"></span>
-            </button>
-            <div id="notif-dropdown" class="topbar-dropdown notif-panel" role="region" aria-label="Daftar Notifikasi"></div>
+        <!-- Live Interactive Product Window (No floating satellite pills) -->
+        <div class="app-window" aria-label="Pratinjau interaktif Kariantara">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="mono">kariantara.id/app</span>
+            <span class="mono">Afief Amar · Sem. 6</span>
           </div>
 
-          <!-- Interactive Profile Pill + Dropdown -->
-          <div class="dropdown-anchor">
-            <button type="button" class="user-pill" id="btn-profile-menu" aria-expanded="false" aria-controls="profile-dropdown">
-              <div class="avatar-circle">AA</div>
-              <div class="user-meta">
-                <div class="user-name">Afief Amar</div>
-                <div class="user-email">afief.amar@student.ac.id</div>
+          <div class="window-body">
+            <!-- Interactive Semantic Bridge -->
+            <div class="preview-panel">
+              <div class="panel-head">
+                <span>Pemetaan semantik pengalaman</span>
+                <span class="mono" style="font-size:12px;">Klik frasa untuk inspeksi</span>
               </div>
-              <svg class="chevron-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div id="profile-dropdown" class="topbar-dropdown profile-panel" role="menu" aria-label="Menu Profil">
-              <div class="dropdown-profile-head">
-                <div class="avatar-circle" style="width:36px;height:36px;font-size:12px;">AA</div>
+
+              <p class="semantic-prose">
+                "Saya biasa
+                <button type="button" class="phrase-btn" data-p="py">mengolah data penjualan pakai Python</button>,
+                <button type="button" class="phrase-btn" data-p="sql">bikin query SQL dasar</button>,
+                <button type="button" class="phrase-btn active" data-p="bi">visualisasi dashboard di tugas kuliah</button>,
+                dan
+                <button type="button" class="phrase-btn warn" data-p="ml">paham dasar machine learning</button>."
+              </p>
+
+              <div class="mapping-readout" id="hero-mapping-box">
                 <div>
-                  <div style="font-size:13px;font-weight:700;">Afief Amar Purnomo</div>
-                  <div style="font-size:11px;color:var(--text-secondary);">S1 Informatika • Sem. 6</div>
+                  <div class="mono" style="font-size:12px; color:var(--ink-muted);" id="hm-code">SKKNI-DA-01 · SKKNI</div>
+                  <div class="mapping-std" id="hm-std">Business Intelligence &amp; Data Visualization</div>
+                  <div class="mapping-reason" id="hm-reason">Frasa visualisasi dashboard cocok langsung dengan unit pelaporan BI pada SKKNI.</div>
                 </div>
+                <span class="meta-tag tag-pos mono" id="hm-conf">96%</span>
               </div>
-              <div class="dropdown-divider"></div>
-              <button type="button" class="dropdown-item" data-profile-action="pemetaan">
-                <span>🎯</span> Profil &amp; Kompetensi SKKNI
-              </button>
-              <button type="button" class="dropdown-item" data-profile-action="portofolio">
-                <span>📁</span> CV &amp; Kartu Bukti Karya
-              </button>
-              <button type="button" class="dropdown-item" data-profile-action="settings">
-                <span>⚙️</span> Pengaturan Akun
-              </button>
-              <div class="dropdown-divider"></div>
-              <button type="button" class="dropdown-item danger" data-profile-action="logout">
-                <span>↪</span> Logout
+            </div>
+
+            <!-- Interactive What-If Simulator -->
+            <div class="preview-panel">
+              <div class="panel-head">
+                <span>Simulasi kecocokan · Junior Data Analyst Intern</span>
+                <span class="meta-tag tag-neutral mono" id="hero-score-tag">78% cocok</span>
+              </div>
+
+              <button type="button" class="whatif-control" id="hero-whatif-btn" aria-pressed="false">
+                <span style="display:flex; align-items:center; gap:10px;">
+                  <span class="chk" id="hero-whatif-chk"></span>
+                  <span>
+                    <span style="display:block; font-size:14px; font-weight:500; color:var(--ink);">Simulasikan penguasaan Power BI (DAX)</span>
+                    <span style="display:block; font-size:12px; color:var(--ink-muted);">Estimasi belajar mikro 12 jam di sela kuliah</span>
+                  </span>
+                </span>
+                <span class="meta-tag tag-pos mono">+8%</span>
               </button>
             </div>
           </div>
-
-          <button type="button" class="btn btn-primary btn-sm" id="btn-quick-add">+ Tambah Proyek</button>
         </div>
-      </header>
-
-      <main id="view-root" class="view-root" aria-live="polite"></main>
-    </div>
-  </div>
-
-  <!-- Native Modal 1: Koreksi Pemetaan (Human-in-the-Loop) -->
-  <dialog id="modal-koreksi" class="k-dialog" closedby="any" aria-labelledby="modal-koreksi-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-koreksi-title" class="dialog-title">Koreksi Pemetaan Kompetensi</h2>
-        <p class="dialog-sub">Sesuaikan standar SKKNI/ESCO dan level penguasaanmu secara langsung.</p>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-koreksi" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-koreksi-body" class="dialog-body"></div>
-  </dialog>
+    </section>
 
-  <!-- Native Modal 2: Input Pengalaman / Upload CV (Pemetaan Baru) -->
-  <dialog id="modal-pemetaan-input" class="k-dialog k-dialog-lg" closedby="any" aria-labelledby="modal-pemetaan-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-pemetaan-title" class="dialog-title">Perbarui Pengalaman atau Unggah CV</h2>
-        <p class="dialog-sub">Ceritakan proyek kuliah dengan bahasa santai atau unggah CV PDF untuk dipetakan ke SKKNI/ESCO.</p>
+    <!-- SECTION 2: ASYMMETRIC CAPABILITY SHOWCASE (Varied proportions, no 3x2 template) -->
+    <section id="fitur" class="section">
+      <div class="wrap">
+        <div class="sec-header">
+          <span class="sec-kicker">Antarmuka AI yang terbuka</span>
+          <h2 class="sec-h2">Setiap angka kecocokan selalu disertai alasan dan kendali pengguna</h2>
+          <p class="sec-sub">
+            Dirancang agar mahasiswa memahami bagaimana sistem membaca pengalamannya, bukan sekadar menerima skor tertutup.
+          </p>
+        </div>
+
+        <div class="cap-stack">
+          <!-- Row 1: Wide (1.45fr) + Narrow (1fr) -->
+          <div class="cap-row-a">
+            <article class="cap-card reveal">
+              <div>
+                <h3>Jembatan semantik per kalimat</h3>
+                <p>Sentence-BERT mencocokkan makna pengalamanmu dengan kualifikasi lowongan meskipun istilah yang dipakai berbeda, lalu menampilkan pasangan kalimatnya secara terbuka.</p>
+              </div>
+              <div class="cap-visual">
+                <div class="data-row">
+                  <span>"Visualisasi dashboard di tugas kuliah" → Menyusun BI &amp; Reporting KPI</span>
+                  <span class="meta-tag tag-pos mono">91%</span>
+                </div>
+                <div class="data-row">
+                  <span>"Mengolah data penjualan pakai Python &amp; SQL" → Data wrangling &amp; SQL querying</span>
+                  <span class="meta-tag tag-pos mono">94%</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap-card reveal" style="transition-delay:60ms;">
+              <div>
+                <h3>Kendali koreksi pengguna</h3>
+                <p>Kompetensi dengan tingkat keyakinan di bawah 80% ditandai otomatis agar kamu bisa memilih standar alternatif atau mengubah level kemahiran.</p>
+              </div>
+              <div class="cap-visual">
+                <div class="data-row">
+                  <span>Supervised ML Fundamentals</span>
+                  <span class="meta-tag tag-warn mono">74% tinjau</span>
+                </div>
+                <div style="font-size:13px; color:var(--ink-muted);">Frasa "paham dasar" terlalu umum tanpa nama algoritma spesifik.</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 2: Narrow (1fr) + Wide (1.45fr) -->
+          <div class="cap-row-b">
+            <article class="cap-card reveal">
+              <div>
+                <h3>Verifikasi tautan dan struktur karya</h3>
+                <p>Sistem memeriksa domain tautan bukti publik dan kelengkapan struktur STAR. Karya tanpa tautan valid tidak mendapat lencana terverifikasi.</p>
+              </div>
+              <div class="cap-visual">
+                <div class="data-row">
+                  <span class="mono" style="font-size:12px;">github.com/afief/retail-bi</span>
+                  <span class="meta-tag tag-pos">Terverifikasi</span>
+                </div>
+                <div class="data-row">
+                  <span class="mono" style="font-size:12px;">Tautan kosong</span>
+                  <span class="meta-tag tag-neg">Draf saja</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap-card reveal" style="transition-delay:60ms;">
+              <div>
+                <h3>Simulasi What-If dan jadwal belajar mikro</h3>
+                <p>Lihat proyeksi kenaikan kecocokan sebelum mulai belajar, lalu tutup celah keterampilan lewat sesi 20 menit dan mini-proyek ber-dataset nyata.</p>
+              </div>
+              <div class="cap-visual">
+                <div style="display:flex; justify-content:space-between; font-size:13px;">
+                  <span>Power BI (DAX &amp; KPI) · 14 dari 18 lowongan</span>
+                  <span class="mono">40% / 80%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+                <div class="data-row">
+                  <span>Rabu · DAX &amp; Visualisasi KPI Penjualan</span>
+                  <span class="mono" style="font-size:12px; color:var(--ink-muted);">20 mnt</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-pemetaan-input" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-pemetaan-body" class="dialog-body"></div>
-  </dialog>
+    </section>
 
-  <!-- Native Modal 3: Detail Lowongan & Simulasi What-If -->
-  <dialog id="modal-job-detail" class="k-dialog k-dialog-xl" closedby="any" aria-labelledby="modal-job-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-job-title" class="dialog-title">Detail Lowongan &amp; Simulasi What-If</h2>
-        <p class="dialog-sub">Lihat rincian kecocokan semantik dan simulasikan dampak menutup skill gap.</p>
+    <!-- SECTION 3: STANDARDS & ECOSYSTEM (Quiet 4x2 Table) -->
+    <section id="standar" class="section">
+      <div class="wrap">
+        <div class="sec-header">
+          <span class="sec-kicker">Standar dan sumber data</span>
+          <h2 class="sec-h2">Mengacu klasifikasi kompetensi resmi dan portal lowongan aktif</h2>
+        </div>
+
+        <div class="std-grid">
+          <div class="std-cell"><span class="std-name">SKKNI Kemnaker</span><span class="std-role">Standar kompetensi kerja nasional</span></div>
+          <div class="std-cell"><span class="std-name">KBJI BPS 2026</span><span class="std-role">Klasifikasi baku jabatan Indonesia</span></div>
+          <div class="std-cell"><span class="std-name">ESCO</span><span class="std-role">Taksonomi keahlian dan profesi Eropa</span></div>
+          <div class="std-cell"><span class="std-name">Sentence-BERT</span><span class="std-role">Pencocokan kemiripan makna kalimat</span></div>
+          <div class="std-cell"><span class="std-name">Glints</span><span class="std-role">Sumber lowongan magang dan pemula</span></div>
+          <div class="std-cell"><span class="std-name">Kalibrr</span><span class="std-role">Sumber lowongan operasional dan data</span></div>
+          <div class="std-cell"><span class="std-name">LinkedIn</span><span class="std-role">Sumber lowongan teknologi dan produk</span></div>
+          <div class="std-cell"><span class="std-name">GitHub &amp; Figma</span><span class="std-role">Verifikasi tautan bukti karya publik</span></div>
+        </div>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-job-detail" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-job-body" class="dialog-body"></div>
-  </dialog>
+    </section>
 
-  <!-- Native Modal 4: Tambah Proyek + AI STAR Copilot -->
-  <dialog id="modal-tambah-proyek" class="k-dialog k-dialog-lg" closedby="any" aria-labelledby="modal-proyek-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-proyek-title" class="dialog-title">Tambah Bukti Proyek (Format STAR)</h2>
-        <p class="dialog-sub">Tulis catatan santai proyek kuliahmu, lalu rapikan ke standar rekruter.</p>
+    <!-- SECTION 4: STICKY STACKING CARDS (CARA KERJA 3 TAHAP) -->
+    <section id="cara-kerja" class="section">
+      <div class="wrap">
+        <div class="sec-header reveal">
+          <span class="sec-kicker">Alur penggunaan</span>
+          <h2 class="sec-h2">Tiga tahap dari catatan kuliah menjadi bukti siap rekrut</h2>
+          <p class="sec-sub">Gulir ke bawah untuk melihat bagaimana setiap tahap saling terhubung dalam satu alur kerja.</p>
+        </div>
+
+        <div class="stack-deck" id="stack-deck">
+          <!-- Stack Card 01 -->
+          <article class="stack-card" data-stack="1">
+            <div class="stack-left">
+              <span class="stack-num mono">Tahap 01 / 03</span>
+              <h3>Tulis pengalaman atau unggah CV tanpa format kaku</h3>
+              <p>Mahasiswa tingkat awal cukup menuliskan proyek mata kuliah, kepanitiaan, atau organisasi dengan bahasa sehari-hari. Sistem menerjemahkannya ke unit standar SKKNI dan ESCO lengkap dengan alasan keyakinan AI.</p>
+              <div class="stack-meta-list">
+                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Mendukung input manual maupun unggah berkas PDF</span></div>
+                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Kendali koreksi Human-in-the-Loop pada setiap kompetensi</span></div>
+              </div>
+            </div>
+            <div class="cap-visual">
+              <div class="data-row">
+                <span>"mengolah data penjualan pakai Python"</span>
+                <span class="meta-tag tag-pos mono">92%</span>
+              </div>
+              <div class="data-row">
+                <span>"visualisasi dashboard di tugas kuliah"</span>
+                <span class="meta-tag tag-pos mono">96%</span>
+              </div>
+              <div class="data-row">
+                <span>"paham dasar machine learning"</span>
+                <span class="meta-tag tag-warn mono">74% tinjau</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stack Card 02 -->
+          <article class="stack-card" data-stack="2">
+            <div class="stack-left">
+              <span class="stack-num mono">Tahap 02 / 03</span>
+              <h3>Periksa alasan kecocokan dan uji simulasi What-If</h3>
+              <p>Lihat pasangan kalimat antara pengalamanmu dan kualifikasi lowongan magang. Sebelum mulai belajar, aktifkan simulasi What-If untuk melihat proyeksi kenaikan skor secara langsung.</p>
+              <div class="stack-meta-list">
+                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Pencocokan makna kalimat lintas portal (Glints, Kalibrr, LinkedIn)</span></div>
+                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Prioritas skill gap otomatis berdasarkan dampak ke lowongan</span></div>
+              </div>
+            </div>
+            <div class="cap-visual">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; font-weight:500;">Junior Data Analyst Intern</span>
+                <span class="meta-tag tag-pos mono">78% → 86%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%; background:var(--pos-fg);"></div></div>
+              <div class="data-row">
+                <span>Tutup gap: Power BI (DAX &amp; KPI)</span>
+                <span class="mono" style="font-size:12px; color:var(--pos-fg);">+8% · 12 jam</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stack Card 03 -->
+          <article class="stack-card" data-stack="3">
+            <div class="stack-left">
+              <span class="stack-num mono">Tahap 03 / 03</span>
+              <h3>Susun portofolio STAR dan bagikan kartu terverifikasi</h3>
+              <p>Kerjakan sesi belajar mikro 20 menit di sela jadwal kuliah, rapikan hasil mini-proyek ke struktur Konteks, Peran, dan Hasil Terukur, lalu kirim kartu bukti karya ber-tautan valid ke perekrut.</p>
+              <div style="padding-top:4px;">
+                <a href="register.html" class="btn btn-primary btn-nav">Buat akun dan coba sekarang</a>
+              </div>
+            </div>
+            <div class="pow-stage" style="padding:16px;">
+              <div class="pow-card">
+                <div class="pow-meta">
+                  <span class="mono">Kariantara · Bukti karya terverifikasi</span>
+                  <span class="mono">SKKNI 2026</span>
+                </div>
+                <div>
+                  <div class="pow-name">Afief Amar Purnomo</div>
+                  <div class="pow-sub">Analisis Data Penjualan Ritel · Rekap laporan 65% lebih cepat</div>
+                </div>
+                <div class="pow-tags">
+                  <span class="mono">Python</span>
+                  <span class="mono">SQL</span>
+                  <span class="mono">BI &amp; Dashboard</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-tambah-proyek" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-proyek-body" class="dialog-body"></div>
-  </dialog>
+    </section>
 
-  <!-- Native Modal 5: Portal Aggregator Bridge -->
-  <dialog id="modal-lamar" class="k-dialog" closedby="any" aria-labelledby="modal-lamar-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-lamar-title" class="dialog-title">Lanjutkan ke Portal Lowongan</h2>
-        <p class="dialog-sub">Konfirmasi setelah melamar agar statusnya tercatat di Kariantara.</p>
+    <!-- SECTION 5: FAQ -->
+    <section id="pertanyaan" class="section">
+      <div class="wrap faq-wrap">
+        <div class="sec-header" style="margin-bottom:0;">
+          <span class="sec-kicker">Pertanyaan umum</span>
+          <h2 class="sec-h2">Hal yang sering ditanyakan mahasiswa</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>
+              <span>Apakah saya wajib memiliki CV formal untuk mulai</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </summary>
+            <p class="faq-ans">Tidak wajib. Kamu bisa langsung menuliskan pengalaman proyek mata kuliah, organisasi, atau magang dengan bahasa sehari-hari untuk dipetakan ke standar SKKNI dan ESCO.</p>
+          </details>
+          <details class="faq">
+            <summary>
+              <span>Bagaimana jika hasil pemetaan AI kurang sesuai</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </summary>
+            <p class="faq-ans">Setiap hasil pemetaan menampilkan tingkat keyakinan dan alasannya. Kamu bisa memilih standar alternatif, mengubah level kemahiran, atau menghapus kompetensi kapan saja.</p>
+          </details>
+          <details class="faq">
+            <summary>
+              <span>Bagaimana sistem memverifikasi portofolio bukti karya</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </summary>
+            <p class="faq-ans">Kariantara memeriksa validitas domain tautan publik (GitHub, Figma, Google Drive, atau Kaggle) serta kelengkapan struktur STAR terukur. Tanpa tautan yang valid, proyek hanya disimpan sebagai draf.</p>
+          </details>
+          <details class="faq">
+            <summary>
+              <span>Apa bedanya Kariantara dengan portal lowongan kerja biasa</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </summary>
+            <p class="faq-ans">Kariantara tidak berhenti pada daftar lowongan. Sistem menjelaskan alasan kecocokan per kalimat, menyediakan simulasi What-If, dan menyambungkan celah keterampilan langsung ke jadwal belajar mikro 20 menit.</p>
+          </details>
+        </div>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-lamar" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-lamar-body" class="dialog-body"></div>
-  </dialog>
+    </section>
 
-  <!-- Native Modal 6: Kartu Bukti Karya QR -->
-  <dialog id="modal-qr" class="k-dialog" closedby="any" aria-labelledby="modal-qr-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-qr-title" class="dialog-title">Kartu Bukti Karya</h2>
-        <p class="dialog-sub">Bagikan tautan atau QR terverifikasi ini di CV maupun LinkedIn.</p>
+    <!-- SECTION 6: QUIET CLOSING BAND -->
+    <section class="section" style="padding-bottom:0;">
+      <div class="wrap">
+        <div class="close-band">
+          <div style="max-width:560px; display:flex; flex-direction:column; gap:8px;">
+            <h2 class="sec-h2">Mulai petakan kompetensimu hari ini</h2>
+            <p class="sec-sub">Uji langsung jembatan semantik SKKNI, simulasi What-If, dan verifikasi portofolio STAR di aplikasi Kariantara.</p>
+          </div>
+          <a href="app.html" class="btn btn-primary">
+            <span>Buka aplikasi Kariantara</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-qr" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-qr-body" class="dialog-body"></div>
-  </dialog>
+    </section>
+  </main>
 
-  <!-- Native Modal 7: Settings -->
-  <dialog id="modal-settings" class="k-dialog" closedby="any" aria-labelledby="modal-settings-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-settings-title" class="dialog-title">Pengaturan Akun &amp; Preferensi Karier</h2>
-        <p class="dialog-sub">Sesuaikan target posisi, lokasi kerja, dan notifikasi belajar mikro.</p>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-weight:500; color:var(--ink);">Kariantara</span>
+        <span>Dari Potensi ke Profesi</span>
       </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-settings" aria-label="Tutup dialog">✕</button>
+      <div>Tim Waktunya Tampil · Telkom University Purwokerto · IGNITE 2026</div>
     </div>
-    <div id="modal-settings-body" class="dialog-body"></div>
-  </dialog>
+  </footer>
 
-  <!-- Native Modal 8: Logout Confirmation -->
-  <dialog id="modal-logout" class="k-dialog" closedby="any" aria-labelledby="modal-logout-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-logout-title" class="dialog-title">Keluar dari Kariantara?</h2>
-        <p class="dialog-sub">Seluruh progres pemetaan SKKNI dan portofoliomu tetap tersimpan aman.</p>
-      </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-logout" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div class="dialog-body">
-      <div class="row-between">
-        <button type="button" class="btn btn-outline" data-close-dialog="modal-logout" autofocus>Batal</button>
-        <button type="button" class="btn btn-danger" id="btn-confirm-logout">Ya, Keluar</button>
-      </div>
-    </div>
-  </dialog>
+  <script>
+    // Interactive Semantic Bridge in Hero Preview
+    const PHRASES = {
+      bi: {
+        code: 'SKKNI-DA-01 · SKKNI',
+        std: 'Business Intelligence & Data Visualization',
+        reason: 'Frasa visualisasi dashboard cocok langsung dengan unit pelaporan BI pada SKKNI.',
+        conf: '96%',
+        cls: 'tag-pos',
+      },
+      py: {
+        code: 'ESCO-PY-12 · ESCO',
+        std: 'Python Data Wrangling & EDA',
+        reason: 'Kombinasi mengolah data penjualan dan Python selaras dengan pengolahan data eksploratif.',
+        conf: '92%',
+        cls: 'tag-pos',
+      },
+      sql: {
+        code: 'SKKNI-DB-04 · SKKNI',
+        std: 'SQL Querying & Relational Database',
+        reason: 'Menyebut bahasa query eksplisit yang sesuai dengan standar basis data relasional.',
+        conf: '94%',
+        cls: 'tag-pos',
+      },
+      ml: {
+        code: 'ESCO-ML-07 · ESCO',
+        std: 'Supervised Machine Learning Fundamentals',
+        reason: 'Frasa paham dasar bersifat umum tanpa nama algoritma spesifik, sehingga perlu ditinjau pengguna.',
+        conf: '74% tinjau',
+        cls: 'tag-warn',
+      },
+    };
 
-  <!-- Native Modal 9: Panduan Mini-Proyek Proof-of-Work -->
-  <dialog id="modal-miniproject" class="k-dialog k-dialog-lg" closedby="any" aria-labelledby="modal-mp-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-mp-title" class="dialog-title">Panduan Mini-Proyek Proof-of-Work</h2>
-        <p class="dialog-sub">Selesaikan 3 langkah praktis ini lalu unggah hasilnya ke Portofolio dengan STAR AI.</p>
-      </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-miniproject" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-mp-body" class="dialog-body"></div>
-  </dialog>
+    document.querySelectorAll('.phrase-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.phrase-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const d = PHRASES[btn.dataset.p];
+        document.getElementById('hm-code').textContent = d.code;
+        document.getElementById('hm-std').textContent = d.std;
+        document.getElementById('hm-reason').textContent = d.reason;
+        const conf = document.getElementById('hm-conf');
+        conf.textContent = d.conf;
+        conf.className = `meta-tag mono ${d.cls}`;
+      });
+    });
 
-  <!-- Native Modal 10: Sesi Belajar Mikro -->
-  <dialog id="modal-session" class="k-dialog" closedby="any" aria-labelledby="modal-sess-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-sess-title" class="dialog-title">Sesi Belajar Mikro</h2>
-        <p class="dialog-sub">Materi ringkas terarah yang pas dikerjakan di sela jadwal kuliah.</p>
-      </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-session" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-sess-body" class="dialog-body"></div>
-  </dialog>
+    // Interactive What-If Toggle with Animated Number Counter (78% -> 86%)
+    let simOn = false;
+    const wfBtn = document.getElementById('hero-whatif-btn');
+    const wfChk = document.getElementById('hero-whatif-chk');
+    const scoreTag = document.getElementById('hero-score-tag');
 
-  <!-- Native Modal 11: Atur Jadwal di Sela Kuliah -->
-  <dialog id="modal-schedule" class="k-dialog" closedby="any" aria-labelledby="modal-sch-title">
-    <div class="dialog-header">
-      <div>
-        <h2 id="modal-sch-title" class="dialog-title">Atur Jadwal Belajar di Sela Kuliah</h2>
-        <p class="dialog-sub">Pilih hari senggang dan durasi sesi agar konsisten tanpa bentrok kelas.</p>
-      </div>
-      <button type="button" class="icon-close" data-close-dialog="modal-schedule" aria-label="Tutup dialog">✕</button>
-    </div>
-    <div id="modal-sch-body" class="dialog-body"></div>
-  </dialog>
+    function animateScore(from, to, suffix) {
+      const start = performance.now();
+      const dur = 360;
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = Math.round(from + (to - from) * eased);
+        scoreTag.textContent = `${cur}% ${suffix}`;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
 
-  <!-- Floating Minimal Kara Helper -->
-  <div class="kara-fab-wrap">
-    <div id="kara-popover" class="kara-popover" role="region" aria-label="Bantuan Kara">
-      <div class="row-between">
-        <span class="badge badge-brand">Kara • Asisten Karier</span>
-        <button type="button" class="icon-close" id="btn-close-kara" style="width:26px;height:26px;font-size:12px;" aria-label="Tutup">✕</button>
-      </div>
-      <p id="kara-tip-text" style="font-size:12.5px; color:var(--text-primary); line-height:1.55;"></p>
-      <div class="row-wrap" id="kara-quick-actions"></div>
-    </div>
-    <button type="button" id="btn-kara-fab" class="kara-fab" aria-expanded="false" aria-controls="kara-popover" title="Tanya Kara">
-      <span id="kara-fab-avatar"></span>
-      <span id="kara-fab-status" class="kara-fab-pill">Tanya Kara</span>
-    </button>
-  </div>
+    wfBtn?.addEventListener('click', () => {
+      simOn = !simOn;
+      wfBtn.classList.toggle('on', simOn);
+      wfBtn.setAttribute('aria-pressed', String(simOn));
+      wfChk.innerHTML = simOn
+        ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+        : '';
+      scoreTag.className = `meta-tag mono ${simOn ? 'tag-pos' : 'tag-neutral'}`;
+      if (simOn) animateScore(78, 86, '(+8% simulasi)');
+      else animateScore(86, 78, 'cocok');
+    });
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    // Scroll-Reveal Stagger (IntersectionObserver)
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  <script type="module" src="app.js"></script>
+    // Sticky Stacking Cards Depth Effect on Scroll
+    const stackCards = [...document.querySelectorAll('.stack-card')];
+    const updateStackDepth = () => {
+      if (window.innerWidth <= 960) return;
+      stackCards.forEach((card, i) => {
+        card.classList.remove('is-buried-1', 'is-buried-2');
+        const next1 = stackCards[i + 1];
+        const next2 = stackCards[i + 2];
+        if (next2 && next2.getBoundingClientRect().top <= 200) {
+          card.classList.add('is-buried-2');
+        } else if (next1 && next1.getBoundingClientRect().top <= 190) {
+          card.classList.add('is-buried-1');
+        }
+      });
+    };
+    window.addEventListener('scroll', () => requestAnimationFrame(updateStackDepth), { passive: true });
+    updateStackDepth();
+  </script>
 </body>
 </html>

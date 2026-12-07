@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar — Kariantara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- Left: 2-Step Registration Form -->
+    <main class="auth-left">
+      <div class="auth-header">
+        <a href="index.html" class="brand">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#1E3993" />
+            <path d="M10 9V23M10 16L20 9.5M14.5 13.5L21.5 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Kariantara</span>
+        </a>
+        <a href="index.html" class="back-link">
+          <svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Beranda utama</span>
+        </a>
+      </div>
+
+      <div class="auth-form-wrap">
+        <div class="step-bar">
+          <span class="mono" id="step-label">Langkah 1 dari 2</span>
+          <div class="step-track"><div class="step-fill" id="step-fill" style="width:50%;"></div></div>
+        </div>
+
+        <div>
+          <h1 class="auth-h1" id="reg-heading">Buat akun mahasiswa</h1>
+          <p class="auth-sub" id="reg-sub">Mulai memetakan pengalaman kuliahmu tanpa harus memiliki CV formal.</p>
+        </div>
+
+        <!-- Step 1: Account & Academic -->
+        <form id="step-1-form" class="field-stack">
+          <div>
+            <label class="field-label" for="reg-name">Nama lengkap</label>
+            <input id="reg-name" type="text" class="input" value="Afief Amar Purnomo" required />
+          </div>
+          <div>
+            <label class="field-label" for="reg-email">Email kampus</label>
+            <input id="reg-email" type="email" class="input" value="afief.amar@student.ac.id" required />
+          </div>
+          <div class="field-row-2">
+            <div>
+              <label class="field-label" for="reg-univ">Perguruan tinggi</label>
+              <input id="reg-univ" type="text" class="input" value="Telkom University" required />
+            </div>
+            <div>
+              <label class="field-label" for="reg-major">Program studi</label>
+              <input id="reg-major" type="text" class="input" value="S1 Informatika" required />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="reg-pw">Kata sandi</label>
+            <input id="reg-pw" type="password" class="input" value="••••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Lanjut pilih rumpun karier</button>
+        </form>
+
+        <!-- Step 2: SKKNI Industry Track & Role Interests -->
+        <form id="step-2-form" class="field-stack" style="display:none;">
+          <div class="field-stack" style="gap:10px;">
+            <span class="field-label" style="margin-bottom:0;">Pilih rumpun industri acuan SKKNI</span>
+            <label class="radio-card">
+              <input type="radio" name="track" value="tech" checked />
+              <div>
+                <div class="rc-title">Teknologi, Data &amp; Digital</div>
+                <div class="rc-sub">Data Analyst, Software, UI/UX, IT Support</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="track" value="biz" />
+              <div>
+                <div class="rc-title">Bisnis, Keuangan &amp; Operasional</div>
+                <div class="rc-sub">Business Ops, Finance, Supply Chain, HR</div>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="track" value="creative" />
+              <div>
+                <div class="rc-title">Kreatif, Media &amp; Komunikasi</div>
+                <div class="rc-sub">Product Marketing, Content, PR, Event</div>
+              </div>
+            </label>
+          </div>
+
+          <div>
+            <span class="field-label">Jenis posisi yang diminati</span>
+            <div class="chip-row" id="role-chips">
+              <button type="button" class="chip selected">Magang</button>
+              <button type="button" class="chip selected">Entry-Level</button>
+              <button type="button" class="chip">Part-Time</button>
+              <button type="button" class="chip">Freelance</button>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <button type="button" class="btn btn-secondary" id="btn-back-step1">Kembali</button>
+            <button type="submit" class="btn btn-primary">Selesai dan masuk</button>
+          </div>
+        </form>
+
+        <p class="auth-switch">
+          Sudah punya akun? <a href="login.html" class="inline-link">Masuk</a>
+        </p>
+      </div>
+
+      <div class="auth-footer">Kariantara · Tim Waktunya Tampil · IGNITE 2026</div>
+    </main>
+
+    <!-- Right: Quiet Onboarding Benefit Panel -->
+    <aside class="auth-right" aria-label="Tahapan onboarding Kariantara">
+      <div class="showcase-box">
+        <div>
+          <span class="mono" style="font-size:12px; color:var(--accent);">Onboarding 2 menit</span>
+          <h2 style="font-size:24px; font-weight:500; letter-spacing:-0.02em; margin-top:8px;">
+            Bangun profil kompetensi pertamamu dari proyek kuliah
+          </h2>
+        </div>
+
+        <div class="showcase-card">
+          <div class="sc-row">
+            <span>01 · Pilih rumpun SKKNI</span>
+            <span class="tag tag-pos mono">Aktif</span>
+          </div>
+          <div class="sc-row">
+            <span>02 · Input bahasa santai atau CV</span>
+            <span class="mono" style="font-size:12px; color:var(--ink-muted);">Berikutnya</span>
+          </div>
+          <div class="sc-row">
+            <span>03 · Simulasi What-If &amp; Portofolio</span>
+            <span class="mono" style="font-size:12px; color:var(--ink-muted);">Di aplikasi</span>
+          </div>
+        </div>
+
+        <p style="font-size:13px; color:var(--ink-muted);">
+          Data akademik dan pengalamanmu hanya digunakan untuk pemetaan standar kompetensi serta rekomendasi belajar mikro.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const f1 = document.getElementById('step-1-form');
+    const f2 = document.getElementById('step-2-form');
+    const label = document.getElementById('step-label');
+    const fill = document.getElementById('step-fill');
+    const heading = document.getElementById('reg-heading');
+    const sub = document.getElementById('reg-sub');
+
+    f1?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      f1.style.display = 'none';
+      f2.style.display = 'flex';
+      label.textContent = 'Langkah 2 dari 2';
+      fill.style.width = '100%';
+      heading.textContent = 'Pilih arah kariermu';
+      sub.textContent = 'Acuan SKKNI membantu Kariantara menyesuaikan pemetaan skill dan rekomendasi lowongan.';
+    });
+
+    document.getElementById('btn-back-step1')?.addEventListener('click', () => {
+      f2.style.display = 'none';
+      f1.style.display = 'flex';
+      label.textContent = 'Langkah 1 dari 2';
+      fill.style.width = '50%';
+      heading.textContent = 'Buat akun mahasiswa';
+      sub.textContent = 'Mulai memetakan pengalaman kuliahmu tanpa harus memiliki CV formal.';
+    });
+
+    document.querySelectorAll('#role-chips .chip').forEach((ch) => {
+      ch.addEventListener('click', () => ch.classList.toggle('selected'));
+    });
+
+    f2?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.location.href = 'app.html';
+    });
+  </script>
+</body>
+</html>
