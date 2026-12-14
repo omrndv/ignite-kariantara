@@ -20,7 +20,7 @@ const state = {
   jobFilter: 'Semua',
   inputMode: 'manual',
   rawExperience:
-    'Saya biasa mengolah data penjualan pakai Python, bikin query SQL dasar, visualisasi dashboard di tugas kuliah, dan paham dasar machine learning.',
+    'Saya biasa mengolah data penjualan pakai Python, bikin query SQL dasar, visualisasi dashboard penjualan, dan paham dasar machine learning.',
   analyzing: false,
   analyzeStep: 0,
   notifications: [
@@ -33,8 +33,8 @@ const state = {
     {
       id: 'm1',
       code: 'SKKNI-DA-01',
-      phrase: 'visualisasi dashboard di tugas kuliah',
-      quote: '"visualisasi dashboard di tugas kuliah"',
+      phrase: 'visualisasi dashboard penjualan',
+      quote: '"visualisasi dashboard penjualan"',
       short: 'BI & Data Viz',
       standard: 'Business Intelligence & Data Visualization',
       taxonomy: 'SKKNI',
@@ -133,7 +133,7 @@ const state = {
         { key: 'abtesting', name: 'A/B Testing & Experimentation', boost: 5, hours: 8 },
       ],
       xaiPairs: [
-        { user: '"Visualisasi dashboard di tugas kuliah"', req: '"Menyusun BI & Reporting KPI bisnis"', sim: 91, note: 'Konteks tugas & output setara meski istilah berbeda.' },
+        { user: '"Visualisasi dashboard penjualan"', req: '"Menyusun BI & Reporting KPI bisnis"', sim: 91, note: 'Konteks tugas & output setara meski istilah berbeda.' },
         { user: '"Mengolah data penjualan pakai Python & SQL"', req: '"Data wrangling Python & SQL querying"', sim: 94, note: 'Selaras langsung dengan standar SKKNI & ESCO.' },
       ],
     },
@@ -157,7 +157,7 @@ const state = {
       matchedSkills: ['Data Analysis', 'Python', 'Dashboard'],
       gaps: [{ key: 'powerbi', name: 'Power BI / Tableau KPI', boost: 9, hours: 12 }],
       xaiPairs: [
-        { user: '"Visualisasi dashboard di tugas kuliah"', req: '"Membuat laporan operasional mingguan"', sim: 88, note: 'Kemampuan visualisasi relevan dengan pelaporan bisnis.' },
+        { user: '"Visualisasi dashboard penjualan"', req: '"Membuat laporan operasional mingguan"', sim: 88, note: 'Kemampuan visualisasi relevan dengan pelaporan bisnis.' },
       ],
     },
     {
@@ -203,7 +203,7 @@ const state = {
       matchedSkills: ['SQL', 'BI & Dashboard'],
       gaps: [{ key: 'abtesting', name: 'A/B Testing & Experimentation', boost: 11, hours: 8 }],
       xaiPairs: [
-        { user: '"Visualisasi dashboard di tugas kuliah"', req: '"Monitoring metrik retensi & funnel produk"', sim: 82, note: 'Dasar metrik dashboard dapat dikembangkan ke analitik produk.' },
+        { user: '"Visualisasi dashboard penjualan"', req: '"Monitoring metrik retensi & funnel produk"', sim: 82, note: 'Dasar metrik dashboard dapat dikembangkan ke analitik produk.' },
       ],
     },
     {
@@ -249,7 +249,7 @@ const state = {
       matchedSkills: ['Data Storytelling'],
       gaps: [{ key: 'abtesting', name: 'Usability & A/B Testing', boost: 12, hours: 8 }],
       xaiPairs: [
-        { user: '"Visualisasi dashboard di tugas kuliah"', req: '"Menyajikan insight riset pengguna"', sim: 74, note: 'Kemampuan presentasi data mendukung riset UX.' },
+        { user: '"Visualisasi dashboard penjualan"', req: '"Menyajikan insight riset pengguna"', sim: 74, note: 'Kemampuan presentasi data mendukung riset UX.' },
       ],
     },
   ],
@@ -391,20 +391,20 @@ const state = {
       id: 'd1',
       title: 'Sistem Kasir Multi-Outlet Laravel',
       source: 'Terdeteksi di CV_Afief_Amar_2026.pdf',
-      rawNote: 'Membuat aplikasi kasir multi-outlet pakai Laravel dan MySQL untuk tugas besar semester 4 agar pencatatan stok tidak bentrok.',
+      rawNote: 'Membuat aplikasi kasir multi-outlet pakai Laravel dan MySQL untuk proyek tim agar pencatatan stok tidak bentrok.',
     },
     {
       id: 'd2',
-      title: 'Portal Event Kampus INFENTRA',
+      title: 'Portal Event Komunitas INFENTRA',
       source: 'Terdeteksi di CV_Afief_Amar_2026.pdf',
-      rawNote: 'Mengelola pendaftaran 450 peserta event kampus dan membuat rekap kehadiran otomatis menggunakan SQL dan Google Sheets.',
+      rawNote: 'Mengelola pendaftaran 450 peserta event komunitas dan membuat rekap kehadiran otomatis menggunakan SQL dan Google Sheets.',
     },
   ],
   portfolioForm: {
     title: 'Dashboard Monitoring Penjualan UMKM',
     link: 'github.com/afiefamarpurnomo/umkm-sales-bi',
     rawNote:
-      'Tugas kuliah semester 5 bersihin data transaksi ritel 12 ribu baris pakai python & SQL lalu bikin dashboard KPI biar rekap mingguan jauh lebih cepat.',
+      'Proyek analisis data: bersihin data transaksi ritel 12 ribu baris pakai python & SQL lalu bikin dashboard KPI biar rekap mingguan jauh lebih cepat.',
     starGenerated: false,
     star: {
       konteks:
@@ -419,7 +419,7 @@ const state = {
     {
       id: 'p1',
       title: 'Analisis Data Penjualan Ritel',
-      meta: 'Proyek Kuliah • Okt 2026',
+      meta: 'Proyek Mandiri • Okt 2026',
       link: 'github.com/afiefamarpurnomo/retail-bi',
       verified: true,
       verifyLog: ['Domain bukti valid (GitHub Repo)', 'Struktur STAR lengkap dengan angka dampak (65%)', '3 kompetensi cocok SKKNI'],
@@ -428,9 +428,9 @@ const state = {
     },
     {
       id: 'p2',
-      title: 'Portal Manajemen Event Kampus',
-      meta: 'Proyek Organisasi • Agu 2026',
-      link: 'github.com/afiefamarpurnomo/event-kampus',
+      title: 'Portal Manajemen Event Komunitas',
+      meta: 'Proyek Komunitas • Agu 2026',
+      link: 'github.com/afiefamarpurnomo/event-portal',
       verified: true,
       verifyLog: ['Domain bukti valid (GitHub Repo)', 'Struktur STAR lengkap dengan angka dampak (450+)', '2 kompetensi cocok SKKNI'],
       impact: 'Mengelola pendaftaran 450+ peserta dan otomatisasi rekap kehadiran berbasis SQL.',
@@ -439,11 +439,11 @@ const state = {
   ],
   settings: {
     fullName: 'Afief Amar Purnomo',
-    email: 'afief.amar@student.ac.id',
-    university: 'Telkom University Purwokerto',
-    major: 'S1 Teknik Informatika',
-    semester: 'Semester 6',
-    gpa: '3.78',
+    email: 'afief.amar@gmail.com',
+    university: 'Jakarta',
+    major: 'Data & Analytics',
+    semester: 'Entry-Level (1–2 Thn)',
+    gpa: 'Siap Kerja / Hybrid',
     targetRole: 'Junior Data Analyst Intern',
     industry: 'Teknologi, Data & Digital',
     jobTypes: ['Magang', 'Entry-Level'],
@@ -927,7 +927,7 @@ function renderPemetaan() {
       <div class="row-between" style="flex-wrap:wrap;">
         <div>
           <h2 style="font-size:20px; color:var(--brand-900);">Pemetaan Skill</h2>
-          <p class="card-sub">Jembatan transparan dari bahasa pengalaman mahasiswa ke standar SKKNI &amp; ESCO (Human-in-the-Loop).</p>
+          <p class="card-sub">Jembatan transparan dari bahasa pengalaman sehari-hari ke standar SKKNI &amp; ESCO (Human-in-the-Loop).</p>
         </div>
         <button type="button" class="btn btn-primary" data-open-pemetaan-modal="true">+ Perbarui Pengalaman / Upload CV</button>
       </div>
@@ -969,7 +969,7 @@ function renderPemetaan() {
         <section class="card stack-md">
           <div class="row-between" style="flex-wrap:wrap;">
             <div>
-              <div class="card-label">✨ Jembatan Semantik Interaktif (Bahasa Santai → Standar Industri)</div>
+              <div class="card-label">Jembatan Semantik Interaktif (Bahasa Santai → Standar Industri)</div>
               <div class="card-sub">Klik frasa berwarna pada kalimat pengalamanmu untuk melihat alasan pemetaan &amp; tingkat keyakinan AI.</div>
             </div>
             <span class="badge badge-brand">Klik frasa untuk inspeksi</span>
@@ -977,7 +977,7 @@ function renderPemetaan() {
 
           <div class="grid-2">
             <div class="semantic-canvas">
-              "Saya biasa ${hlSpan('m3', 'mengolah data penjualan pakai Python')}, ${hlSpan('m2', 'bikin query SQL dasar')}, ${hlSpan('m1', 'visualisasi dashboard di tugas kuliah')}, dan ${hlSpan('m4', 'paham dasar machine learning')}."
+              "Saya biasa ${hlSpan('m3', 'mengolah data penjualan pakai Python')}, ${hlSpan('m2', 'bikin query SQL dasar')}, ${hlSpan('m1', 'visualisasi dashboard penjualan')}, dan ${hlSpan('m4', 'paham dasar machine learning')}."
             </div>
 
             <div class="item-card ${activeMap.status === 'review' ? 'review' : 'card-brand-tint'} stack-xs">
@@ -994,7 +994,7 @@ function renderPemetaan() {
               <div class="row-between" style="margin-top:4px;">
                 <span class="card-sub">Level saat ini: <strong>${activeMap.level}</strong></span>
                 <button type="button" class="btn ${activeMap.status === 'review' ? 'btn-accent' : 'btn-primary'} btn-sm" data-edit-mapping="${activeMap.id}">
-                  ${activeMap.status === 'review' ? 'Tinjau & Koreksi Sekarang →' : '✎ Ubah / Sesuaikan'}
+                  ${activeMap.status === 'review' ? 'Tinjau & Koreksi Sekarang →' : 'Ubah / Sesuaikan'}
                 </button>
               </div>
             </div>
@@ -1020,7 +1020,7 @@ function renderPemetaan() {
             .map((m) => {
               const badgeHtml =
                 m.status === 'review'
-                  ? `<span class="badge badge-warning">⚠ Perlu Ditinjau • ${m.confidence}%</span>`
+                  ? `<span class="badge badge-warning">Perlu Ditinjau • ${m.confidence}%</span>`
                   : m.status === 'edited'
                   ? `<span class="badge badge-brand">✓ Disesuaikan Pengguna</span>`
                   : `<span class="badge badge-success">✓ Kecocokan Tinggi • ${m.confidence}%</span>`;
@@ -1045,7 +1045,7 @@ function renderPemetaan() {
                   <div class="row-between" style="padding-top:4px;">
                     <span class="badge badge-brand">Level ${m.level}</span>
                     <button type="button" class="btn ${m.status === 'review' ? 'btn-accent' : 'btn-soft'} btn-sm" data-edit-mapping="${m.id}">
-                      ${m.status === 'review' ? 'Tinjau & Koreksi →' : '✎ Ubah Standar'}
+                      ${m.status === 'review' ? 'Tinjau & Koreksi →' : 'Ubah Standar'}
                     </button>
                   </div>
                 </div>
@@ -1147,24 +1147,24 @@ function renderLowongan() {
                   </div>
 
                   <div class="ai-reason-strip">
-                    <span><strong>✦ Alasan AI:</strong> ${j.xaiPairs[0].note}</span>
+                    <span><strong>Alasan AI:</strong> ${j.xaiPairs[0].note}</span>
                     <span style="font-weight:700; color:var(--brand-700);">Gap utama: ${j.gaps[0].name.split(' (')[0]} (+${j.gaps[0].boost}%)</span>
                   </div>
 
                   <div class="row-wrap">
                     <span class="badge badge-brand">${j.type}</span>
                     ${j.matchedSkills.map((sk) => `<span class="badge badge-brand">✓ ${sk}</span>`).join('')}
-                    ${j.gaps.map((g) => `<span class="badge badge-warning">⚠ ${g.name.split(' (')[0]} (+${g.boost}%)</span>`).join('')}
+                    ${j.gaps.map((g) => `<span class="badge badge-warning">${g.name.split(' (')[0]} (+${g.boost}%)</span>`).join('')}
                   </div>
 
                   <div class="row-between" style="padding-top:4px;">
-                    <button type="button" class="btn btn-outline btn-sm" data-toggle-save-job="${j.id}">
-                      ${j.saved ? '★ Tersimpan' : '☆ Simpan'}
+                    <button type="button" class="btn ${j.saved ? 'btn-soft' : 'btn-outline'} btn-sm" data-toggle-save-job="${j.id}">
+                      ${j.saved ? 'Tersimpan' : 'Simpan'}
                     </button>
                     <div class="row-wrap">
-                      <button type="button" class="btn btn-soft btn-sm" data-open-job-modal="${j.id}">Detail &amp; What-If ⚡</button>
-                      <button type="button" class="btn btn-primary btn-sm" data-open-lamar-id="${j.id}">
-                        ${j.applied ? '✓ Dilamar' : `Lamar ↗`}
+                      <button type="button" class="btn btn-soft btn-sm" data-open-job-modal="${j.id}">Detail &amp; Simulasi</button>
+                      <button type="button" class="btn ${j.applied ? 'btn-soft' : 'btn-primary'} btn-sm" ${j.applied ? 'style="background:var(--success-bg);color:var(--success-fg);"' : ''} data-open-lamar-id="${j.id}">
+                        ${j.applied ? 'Dilamar ✓' : `Lamar ↗`}
                       </button>
                     </div>
                   </div>
@@ -1179,7 +1179,7 @@ function renderLowongan() {
           <aside class="card card-brand-tint stack-md" style="position:sticky; top:20px;">
             <div class="row-between">
               <div>
-                <div class="card-label" style="color:var(--brand-900);">✨ Rekomendasi Untukmu</div>
+                <div class="card-label" style="color:var(--brand-900);">Rekomendasi Untukmu</div>
                 <div class="card-sub">Kecocokan tertinggi dengan profil SKKNI-mu</div>
               </div>
               <span class="badge badge-accent">Top ${recommendedJobs.length}</span>
@@ -1200,7 +1200,7 @@ function renderLowongan() {
                     ${j.xaiPairs[0].note}
                   </div>
                   <button type="button" class="btn btn-primary btn-sm btn-full" style="margin-top:6px;" data-open-job-modal="${j.id}">
-                    Buka Simulasi What-If (+${j.gaps[0].boost}%) ⚡
+                    Buka Simulasi What-If (+${j.gaps[0].boost}%)
                   </button>
                 </div>
               `
@@ -1235,7 +1235,7 @@ function renderSkillGap() {
           <p class="card-sub">Klik skill untuk melihat detail sub-kompetensi SKKNI, materi gratis, dan panduan mini-proyek bukti karya.</p>
         </div>
         <div class="row-wrap">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-open-schedule">⚙ Atur Jadwal Kuliah (${state.schedulePrefs.days.length} hari/mgg)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-open-schedule">⚙ Atur Jadwal Belajar (${state.schedulePrefs.days.length} hari/mgg)</button>
           <button type="button" class="btn btn-primary btn-sm" data-open-miniproject="${selected.key}">Buka Panduan Mini-Proyek →</button>
         </div>
       </div>
@@ -1350,7 +1350,7 @@ function renderSkillGap() {
           </section>
         </div>
 
-        <!-- RIGHT ZONE: Jadwal Belajar Mikro di Sela Kuliah -->
+        <!-- RIGHT ZONE: Jadwal Belajar Mikro Mingguan -->
         <aside class="stack-md">
           <section class="card stack-md">
             <div class="row-between">
@@ -1380,7 +1380,7 @@ function renderSkillGap() {
                 .join('')}
             </div>
 
-            <button type="button" class="btn btn-outline btn-sm btn-full" id="btn-open-schedule-side">⚙ Ubah Hari &amp; Durasi di Sela Kuliah</button>
+            <button type="button" class="btn btn-outline btn-sm btn-full" id="btn-open-schedule-side">⚙ Ubah Hari &amp; Durasi Belajar</button>
           </section>
 
           <section class="card card-brand-tint stack-sm">
@@ -1531,7 +1531,7 @@ function renderSettings() {
       <div class="row-between" style="flex-wrap:wrap;">
         <div>
           <h2 style="font-size:20px; color:var(--brand-900);">Pengaturan</h2>
-          <p class="card-sub">Kelola profil akademik, preferensi karier, sumber CV, aksesibilitas, dan notifikasi.</p>
+          <p class="card-sub">Kelola profil kandidat, preferensi karier, sumber CV, aksesibilitas, dan notifikasi.</p>
         </div>
         <div class="row-wrap">
           <button type="button" class="btn btn-outline btn-sm" data-nav="beranda">Kembali ke Beranda</button>
@@ -1540,16 +1540,16 @@ function renderSettings() {
       </div>
 
       <div class="jobs-dashboard-grid">
-        <!-- Kolom Kiri: Profil Akademik, Preferensi Karier, Notifikasi -->
+        <!-- Kolom Kiri: Profil Kandidat, Preferensi Karier, Notifikasi -->
         <div class="stack-md">
-          <!-- 1. Profil & Akademik -->
+          <!-- 1. Profil & Latar Belakang -->
           <section class="card stack-md">
             <div class="row-between">
               <div>
-                <div class="card-label">Profil &amp; Data Akademik</div>
+                <div class="card-label">Profil &amp; Latar Belakang</div>
                 <div class="card-sub">Informasi ini tampil di Kartu Bukti Karya dan ringkasan profilmu.</div>
               </div>
-              <span class="badge badge-brand">Mahasiswa Aktif</span>
+              <span class="badge badge-brand">Kandidat Aktif</span>
             </div>
 
             <div class="grid-2-equal">
@@ -1558,23 +1558,23 @@ function renderSettings() {
                 <input id="sp-name" class="input" value="${s.fullName}" />
               </div>
               <div>
-                <label class="field-label" for="sp-email">Email Kampus</label>
+                <label class="field-label" for="sp-email">Email</label>
                 <input id="sp-email" class="input" value="${s.email}" />
               </div>
               <div>
-                <label class="field-label" for="sp-univ">Perguruan Tinggi</label>
+                <label class="field-label" for="sp-univ">Domisili</label>
                 <input id="sp-univ" class="input" value="${s.university}" />
               </div>
               <div>
-                <label class="field-label" for="sp-major">Program Studi</label>
+                <label class="field-label" for="sp-major">Bidang Keahlian</label>
                 <input id="sp-major" class="input" value="${s.major}" />
               </div>
               <div>
-                <label class="field-label" for="sp-sem">Semester</label>
+                <label class="field-label" for="sp-sem">Tingkat Pengalaman</label>
                 <input id="sp-sem" class="input" value="${s.semester}" />
               </div>
               <div>
-                <label class="field-label" for="sp-gpa">IPK Terakhir</label>
+                <label class="field-label" for="sp-gpa">Ketersediaan</label>
                 <input id="sp-gpa" class="input" value="${s.gpa}" />
               </div>
             </div>
@@ -1631,7 +1631,7 @@ function renderSettings() {
             </div>
 
             ${[
-              ['weeklyReminder', 'Pengingat Sesi Belajar Mikro', 'Kirim notifikasi 20 menit sebelum jadwal belajar di sela kuliah.'],
+              ['weeklyReminder', 'Pengingat Sesi Belajar Mikro', 'Kirim notifikasi 20 menit sebelum jadwal belajar di sela kesibukanmu.'],
               ['jobAlert', 'Notifikasi Lowongan Baru (≥ 75% Cocok)', 'Beri tahu segera saat ada lowongan baru yang selaras dengan SKKNI-mu.'],
               ['publicPortfolio', 'Izinkan Perekrut Melihat Kartu Proof-of-Work', 'Tautan QR portofoliomu dapat diakses publik oleh HRD & perekrut.'],
               ['showAiConfidence', 'Tampilkan Skor Keyakinan AI (Human-in-the-Loop)', 'Selalu tampilkan persentase keyakinan dan tombol koreksi pada hasil pemetaan.'],
@@ -1726,7 +1726,7 @@ function openPemetaanInputModal() {
         state.inputMode === 'manual'
           ? `
         <div>
-          <label class="field-label" for="m-exp-text">Ceritakan proyek, tugas kuliah, atau pengalaman organisasimu</label>
+          <label class="field-label" for="m-exp-text">Ceritakan proyek, pengalaman kerja, atau aktivitasmu</label>
           <textarea id="m-exp-text" class="textarea">${state.rawExperience}</textarea>
         </div>
         <div class="row-wrap">
@@ -1758,7 +1758,7 @@ function openPemetaanInputModal() {
       <div class="row-between">
         <button type="button" class="btn btn-outline" data-close-dialog="modal-pemetaan-input">Tutup</button>
         <button type="button" class="btn btn-primary" id="btn-m-run-sbert" ${state.analyzing ? 'disabled' : ''}>
-          ${state.analyzing ? '⟳ Memetakan...' : '✨ Analisis & Petakan Kompetensi'}
+          ${state.analyzing ? 'Memetakan...' : 'Analisis & Petakan Kompetensi'}
         </button>
       </div>
     `;
@@ -1878,7 +1878,7 @@ function openJobDetailModal(jobId) {
         <div class="card ${isSim ? 'card-accent-border' : ''} stack-md" style="background:var(--bg-canvas);">
           <div class="row-between">
             <div>
-              <div class="card-label" style="color:var(--brand-900);">⚡ Simulasi What-If</div>
+              <div class="card-label" style="color:var(--brand-900);">Simulasi What-If</div>
               <div class="card-sub">Centang skill untuk lihat proyeksi skor</div>
             </div>
             ${isSim ? `<button type="button" class="btn btn-outline btn-sm" id="btn-m-reset-sim">Reset</button>` : ''}
@@ -2324,7 +2324,7 @@ function openScheduleModal() {
   const draw = () => {
     body.innerHTML = `
       <div>
-        <div class="field-label">Pilih Hari Belajar Aktif (Di Sela Kuliah)</div>
+        <div class="field-label">Pilih Hari Belajar Aktif (Mingguan)</div>
         <div class="row-wrap">
           ${['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
             .map((d) => `<button type="button" class="chip-btn ${state.schedulePrefs.days.includes(d) ? 'selected' : ''}" data-sch-day="${d}">${d}</button>`)
@@ -2390,7 +2390,7 @@ function openSettingsDialog() {
         <input type="checkbox" id="set-rem" ${state.settings.weeklyReminder ? 'checked' : ''} style="margin-top:3px;" />
         <div>
           <div style="font-size:13px; font-weight:700;">Pengingat Sesi Belajar Mikro</div>
-          <div class="card-sub">Kirim notifikasi 20 menit sebelum jadwal belajar di sela kuliah.</div>
+          <div class="card-sub">Kirim notifikasi 20 menit sebelum jadwal belajar di sela kesibukanmu.</div>
         </div>
       </label>
     </div>
@@ -2446,7 +2446,7 @@ function getContextPrompts() {
   if (state.view === 'portofolio') {
     return [
       'Bagaimana AI memverifikasi link karya?',
-      'Ubah catatan kuliah jadi format STAR',
+      'Ubah catatan proyek jadi format STAR',
       'Cek draf proyek dari CV',
     ];
   }
@@ -2552,11 +2552,11 @@ function buildKaraResponse(rawQuery) {
         '2. Menghitung cosine similarity terhadap standar SKKNI & ESCO',
         '3. Menghasilkan pasangan bukti transparan (91% & 94%)',
       ],
-      text: 'Sentence-BERT mencocokkan makna kontekstual, bukan sekadar kata kunci persis. Frasa "visualisasi dashboard di tugas kuliah" cocok 91% dengan syarat "Menyusun BI & Reporting KPI bisnis" di PT Nusantara Digital.',
+      text: 'Sentence-BERT mencocokkan makna kontekstual, bukan sekadar kata kunci persis. Frasa "visualisasi dashboard penjualan" cocok 91% dengan syarat "Menyusun BI & Reporting KPI bisnis" di PT Nusantara Digital.',
       card: {
         title: 'Pasangan Semantik Tertinggi',
         metric: '94% & 91% Cosine Match',
-        detail: 'Python & SQL (94%) · BI & Dashboard Kuliah (91%) · Gap: Power BI (−8%).',
+        detail: 'Python & SQL (94%) · BI & Dashboard (91%) · Gap: Power BI (−8%).',
       },
       actions: [
         { label: 'Inspeksi XAI Lowongan ⚡', kind: 'job', target: 'job1' },
@@ -2575,12 +2575,12 @@ function buildKaraResponse(rawQuery) {
       text: 'Kamu sudah menyelesaikan 2 sesi minggu ini. Lanjutkan sesi 20 menit hari ini atau kerjakan Mini-Proyek Dashboard Ritel agar bisa langsung diklaim menjadi bukti karya terverifikasi.',
       card: {
         title: 'Rekomendasi Sesi Berikutnya',
-        metric: '20 mnt • Sela Kuliah',
+        metric: '20 mnt • Sesi Mikro',
         detail: 'DAX & Visualisasi KPI Penjualan → Mini-Proyek retail_transactions_2026.csv.',
       },
       actions: [
         { label: 'Buka Mini-Proyek Ritel', kind: 'miniproj', target: 'powerbi' },
-        { label: 'Atur Jadwal Kuliah', kind: 'schedule' },
+        { label: 'Atur Jadwal Belajar', kind: 'schedule' },
       ],
       source: 'Sumber: Micro-Learning Planner',
     };
@@ -2659,7 +2659,7 @@ function renderKaraCanvasContent() {
       </div>
 
       <div class="semantic-canvas" style="font-size:13.5px;">
-        "Saya biasa mengolah data penjualan pakai Python, bikin query SQL dasar, visualisasi dashboard di tugas kuliah, dan <span class="hl-phrase active" style="cursor:default;">${ml.phrase}</span>."
+        "Saya biasa mengolah data penjualan pakai Python, bikin query SQL dasar, visualisasi dashboard penjualan, dan <span class="hl-phrase active" style="cursor:default;">${ml.phrase}</span>."
       </div>
 
       <div class="kara-gen-box">
@@ -2761,7 +2761,7 @@ function renderKaraCanvasContent() {
         </div>
         <div class="kara-gen-box">
           <div class="row-between"><strong style="font-size:13px; color:var(--brand-900);">2. Struktur STAR &amp; Metrik Terukur</strong><span class="badge badge-success">Wajib</span></div>
-          <div style="font-size:12px; color:var(--text-secondary);">Catatan santai proyek kuliah diubah ke format Konteks–Peran–Hasil dengan angka dampak terukur (contoh: 12.000 baris, hemat waktu 65%).</div>
+          <div style="font-size:12px; color:var(--text-secondary);">Catatan santai proyek diubah ke format Konteks–Peran–Hasil dengan angka dampak terukur (contoh: 12.000 baris, hemat waktu 65%).</div>
         </div>
         <div class="kara-gen-box">
           <div class="row-between"><strong style="font-size:13px; color:var(--brand-900);">3. Status Portofolio Afief Saat Ini</strong><span class="badge badge-brand">${state.projects.length} Valid • ${state.cvDrafts.length} Draf</span></div>
@@ -3302,7 +3302,7 @@ function render() {
     showToast('✓ Semua pengaturan profil & preferensi karier tersimpan!');
     render();
   });
-  root.querySelector('#btn-change-pw')?.addEventListener('click', () => showToast('Tautan ubah kata sandi dikirim ke email kampusmu.'));
+  root.querySelector('#btn-change-pw')?.addEventListener('click', () => showToast('Tautan ubah kata sandi dikirim ke emailmu.'));
   root.querySelector('#btn-settings-logout')?.addEventListener('click', () => document.getElementById('modal-logout')?.showModal());
 }
 

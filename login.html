@@ -6,7 +6,7 @@
   <title>Masuk — Kariantara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="auth.css" />
 </head>
 <body>
@@ -34,14 +34,14 @@
         </div>
 
         <div id="reset-banner" class="info-banner" role="status">
-          Tautan atur ulang kata sandi telah dikirim ke email kampusmu.
+          Tautan atur ulang kata sandi telah dikirim ke emailmu.
         </div>
 
         <!-- Login Form -->
         <form id="login-form" class="field-stack" novalidate>
           <div>
-            <label class="field-label" for="login-email">Email kampus</label>
-            <input id="login-email" type="email" class="input" value="afief.amar@student.ac.id" autocomplete="email" required />
+            <label class="field-label" for="login-email">Email</label>
+            <input id="login-email" type="email" class="input" value="afief.amar@gmail.com" autocomplete="email" required />
           </div>
 
           <div id="pw-group">
@@ -64,7 +64,7 @@
 
         <a href="app.html" class="btn btn-secondary btn-full">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-          <span>Masuk dengan akun Google kampus</span>
+          <span>Masuk dengan akun Google</span>
         </a>
 
         <p class="auth-switch">
@@ -72,7 +72,7 @@
         </p>
       </div>
 
-      <div class="auth-footer">Kariantara · Tim Waktunya Tampil · IGNITE 2026</div>
+      <div></div>
     </main>
 
     <!-- Right: Quiet Product Proof Panel -->
@@ -132,7 +132,7 @@
       forgotMode = !forgotMode;
       if (forgotMode) {
         heading.textContent = 'Atur ulang kata sandi';
-        sub.textContent = 'Masukkan email kampusmu untuk menerima tautan pemulihan.';
+        sub.textContent = 'Masukkan emailmu untuk menerima tautan pemulihan.';
         pwGroup.style.display = 'none';
         submitBtn.textContent = 'Kirim tautan pemulihan';
       }

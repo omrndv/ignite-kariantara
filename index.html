@@ -5,448 +5,556 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="software" />
-  <title>Kariantara — Pemetaan kompetensi dan kesiapan karier mahasiswa</title>
+  <title>Kariantara — Pemetaan kompetensi dan kesiapan karier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
-  <!-- Quiet Flat Navigation (64px) -->
+  <!-- Topbar (72px, putih bersih sesuai Frame 40579 Figma) -->
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="#top" class="brand">
-        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#1E3993" />
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#163993" />
           <path d="M10 9V23M10 16L20 9.5M14.5 13.5L21.5 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span>Kariantara</span>
       </a>
 
       <nav class="nav" aria-label="Navigasi utama">
-        <a href="#fitur">Fitur</a>
-        <a href="#standar">Standar</a>
-        <a href="#cara-kerja">Cara kerja</a>
-        <a href="#pertanyaan">Pertanyaan</a>
+        <a href="#top" class="nav-pill active">Beranda</a>
+        <a href="#masalah">Masalah</a>
+        <a href="#fitur">Fitur Utama</a>
+        <a href="#kara-ai">Kara Copilot</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#lowongan-preview">Lowongan</a>
+        <a href="#pertanyaan">FAQ</a>
       </nav>
 
       <div class="nav-end">
         <a href="login.html" class="nav-login">Masuk</a>
-        <a href="app.html" class="btn btn-primary btn-nav">Buka aplikasi</a>
+        <a href="app.html" class="btn btn-royal btn-nav">
+          <span>Analisis Keahlian</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO: Asymmetric Split (Left calm copy, Right solid interactive product window) -->
+    <!-- SECTION 1: HERO (#F7F8FC) -->
     <section class="hero">
       <div class="wrap hero-grid enter">
         <div class="hero-copy">
-          <h1 class="hero-h1">Terjemahkan pengalaman kuliah ke standar industri</h1>
+          <h1 class="hero-h1">Temukan Karier yang Selaras dengan Potensi Nyatamu</h1>
           <p class="hero-sub">
-            Kariantara memetakan proyek mata kuliah dan organisasi mahasiswa ke standar SKKNI dan ESCO, menjelaskan kecocokan lowongan per kalimat, serta menyusun bukti karya yang bisa diverifikasi perekrut.
+            Bukan sekadar mencocokkan kata kunci CV. Kariantara memetakan pengalaman kerja, proyek, dan organisasi ke standar SKKNI &amp; ESCO, menjelaskan kecocokan per kalimat, dan menyusun portofolio bukti karya terverifikasi.
           </p>
-          <div class="hero-actions">
-            <a href="register.html" class="btn btn-primary">
-              <span>Mulai pemetaan</span>
+
+          <!-- Search / Target Input + Gold CTA (#FEB800) -->
+          <form class="hero-search" action="register.html" method="get">
+            <input
+              type="text"
+              name="target"
+              class="hero-input"
+              placeholder="Masukkan posisi impian, mis. Junior Data Analyst..."
+              aria-label="Posisi atau bidang impian"
+            />
+            <button type="submit" class="btn btn-gold">
+              <span>Mulai Analisis</span>
               <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a href="#cara-kerja" class="btn btn-secondary">Lihat cara kerja</a>
-          </div>
-          <div class="hero-fact">
-            <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Mengacu standar SKKNI Kemnaker, KBJI BPS, dan ESCO</span>
+            </button>
+          </form>
+
+          <!-- 4 Hero Pills -->
+          <div class="hero-pills">
+            <span class="hero-pill hero-pill-primary">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>150+ Lowongan Terpetakan</span>
+            </span>
+            <span class="hero-pill">Standar Resmi SKKNI Kemnaker</span>
+            <span class="hero-pill">Tanpa Wajib CV di Awal</span>
+            <span class="hero-pill">Verifikasi Portofolio Proof-of-Work</span>
           </div>
         </div>
 
-        <!-- Live Interactive Product Window (No floating satellite pills) -->
-        <div class="app-window" aria-label="Pratinjau interaktif Kariantara">
-          <div class="window-bar">
-            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="mono">kariantara.id/app</span>
-            <span class="mono">Afief Amar · Sem. 6</span>
+        <!-- Right: Readiness Gauge Card (72% Siap Kerja + 3 Pilar) -->
+        <div class="hero-card" aria-label="Pratinjau Skor Kesiapan Kerja Kariantara">
+          <div class="hero-card-head">
+            <div>
+              <div class="hero-card-label">Kesiapan Karier · Afief Amar</div>
+              <div class="hero-card-target">Target: Junior Data Analyst Intern</div>
+            </div>
+            <button type="button" class="whatif-pill" id="hero-whatif-btn" aria-pressed="false">
+              <span class="chk" id="hero-whatif-chk"></span>
+              <span>Simulasi Power BI (+8%)</span>
+            </button>
           </div>
 
-          <div class="window-body">
-            <!-- Interactive Semantic Bridge -->
-            <div class="preview-panel">
-              <div class="panel-head">
-                <span>Pemetaan semantik pengalaman</span>
-                <span class="mono" style="font-size:12px;">Klik frasa untuk inspeksi</span>
-              </div>
-
-              <p class="semantic-prose">
-                "Saya biasa
-                <button type="button" class="phrase-btn" data-p="py">mengolah data penjualan pakai Python</button>,
-                <button type="button" class="phrase-btn" data-p="sql">bikin query SQL dasar</button>,
-                <button type="button" class="phrase-btn active" data-p="bi">visualisasi dashboard di tugas kuliah</button>,
-                dan
-                <button type="button" class="phrase-btn warn" data-p="ml">paham dasar machine learning</button>."
-              </p>
-
-              <div class="mapping-readout" id="hero-mapping-box">
-                <div>
-                  <div class="mono" style="font-size:12px; color:var(--ink-muted);" id="hm-code">SKKNI-DA-01 · SKKNI</div>
-                  <div class="mapping-std" id="hm-std">Business Intelligence &amp; Data Visualization</div>
-                  <div class="mapping-reason" id="hm-reason">Frasa visualisasi dashboard cocok langsung dengan unit pelaporan BI pada SKKNI.</div>
-                </div>
-                <span class="meta-tag tag-pos mono" id="hm-conf">96%</span>
-              </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 240 132" aria-hidden="true">
+              <path d="M 24 116 A 96 96 0 0 1 216 116" fill="none" stroke="#ECEEF2" stroke-width="16" stroke-linecap="round" />
+              <path id="gauge-skkni" d="M 24 116 A 96 96 0 0 1 135 21" fill="none" stroke="#163993" stroke-width="16" stroke-linecap="round" />
+              <path id="gauge-bukti" d="M 142 22 A 96 96 0 0 1 186 46" fill="none" stroke="#15803D" stroke-width="16" stroke-linecap="round" />
+              <path id="gauge-belajar" d="M 192 52 A 96 96 0 0 1 206 74" fill="none" stroke="#FEB800" stroke-width="16" stroke-linecap="round" />
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-score" id="hero-score-val">72%</div>
+              <div class="gauge-caption" id="hero-score-sub">Siap Kerja</div>
             </div>
+          </div>
 
-            <!-- Interactive What-If Simulator -->
-            <div class="preview-panel">
-              <div class="panel-head">
-                <span>Simulasi kecocokan · Junior Data Analyst Intern</span>
-                <span class="meta-tag tag-neutral mono" id="hero-score-tag">78% cocok</span>
-              </div>
+          <div class="gauge-legend">
+            <span><i class="dot dot-blue"></i>SKKNI</span>
+            <span><i class="dot dot-green"></i>Portofolio</span>
+            <span><i class="dot dot-gold"></i>Misi Belajar</span>
+          </div>
 
-              <button type="button" class="whatif-control" id="hero-whatif-btn" aria-pressed="false">
-                <span style="display:flex; align-items:center; gap:10px;">
-                  <span class="chk" id="hero-whatif-chk"></span>
-                  <span>
-                    <span style="display:block; font-size:14px; font-weight:500; color:var(--ink);">Simulasikan penguasaan Power BI (DAX)</span>
-                    <span style="display:block; font-size:12px; color:var(--ink-muted);">Estimasi belajar mikro 12 jam di sela kuliah</span>
-                  </span>
-                </span>
-                <span class="meta-tag tag-pos mono">+8%</span>
-              </button>
+          <div class="hero-mini-stats">
+            <div class="mini-stat">
+              <span class="mini-stat-lbl">Kompetensi SKKNI</span>
+              <strong class="mini-stat-val">45<small>/50</small></strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-lbl">Bukti Karya</span>
+              <strong class="mini-stat-val">20<small>/35</small></strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-lbl">Misi Belajar</span>
+              <strong class="mini-stat-val">7<small>/15</small></strong>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: ASYMMETRIC CAPABILITY SHOWCASE (Varied proportions, no 3x2 template) -->
+    <!-- SECTION 2: MASALAH VS SOLUSI (#FFFFFF) -->
+    <section id="masalah" class="section section-white">
+      <div class="wrap">
+        <div class="sec-header-center reveal">
+          <h2 class="sec-h2">Mengapa Kariantara Berbeda dari Portal Biasa</h2>
+          <p class="sec-sub">Portal lowongan konvensional hanya mencocokkan kata kunci kaku, membuat kandidat salah sasaran atau ragu mencoba.</p>
+        </div>
+
+        <div class="vs-grid">
+          <div class="vs-col reveal">
+            <div class="vs-problem">
+              <span class="vs-pill-neg">Portal Konvensional</span>
+              <h3>Pencocokan Kata Kunci Kaku</h3>
+              <p>Pengalaman organisasi atau proyek mandiri sering tidak terbaca karena istilahnya berbeda dengan bahasa HRD.</p>
+            </div>
+            <div class="vs-solution">
+              <span class="vs-pill-sol">Solusi Kariantara</span>
+              <p>Pengalaman bahasa sehari-hari maupun proyek nyata langsung diterjemahkan ke standar SKKNI &amp; ESCO yang dikenali industri.</p>
+            </div>
+          </div>
+
+          <div class="vs-col reveal" style="transition-delay:60ms;">
+            <div class="vs-problem">
+              <span class="vs-pill-neg">Portal Konvensional</span>
+              <h3>Tidak Tahu Bagian Mana yang Kurang</h3>
+              <p>Melamar puluhan kali tanpa umpan balik. Kandidat tidak tahu apakah profilnya kurang di skill teknis atau bukti portofolio.</p>
+            </div>
+            <div class="vs-solution">
+              <span class="vs-pill-sol">Solusi Kariantara</span>
+              <p>Rincian kesiapan transparan (SKKNI, Bukti Karya, Misi Belajar) disertai Simulasi What-If dan panduan belajar mikro 20 menit.</p>
+            </div>
+          </div>
+
+          <div class="vs-col reveal" style="transition-delay:120ms;">
+            <div class="vs-problem">
+              <span class="vs-pill-neg">Portal Konvensional</span>
+              <h3>Sekadar Klaim Teks di Atas Kertas CV</h3>
+              <p>Menulis "Mahir Analisis Data" di CV tanpa bukti proyek nyata membuat perekrut ragu memvalidasi kemampuan kandidat.</p>
+            </div>
+            <div class="vs-solution">
+              <span class="vs-pill-sol">Solusi Kariantara</span>
+              <p>Kartu Proof-of-Work QR dengan verifikasi tautan publik dan format STAR terukur yang siap diperiksa perekrut.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FITUR UTAMA KARIANTARA + KARA COPILOT (#F7F8FC) -->
     <section id="fitur" class="section">
       <div class="wrap">
-        <div class="sec-header">
-          <span class="sec-kicker">Antarmuka AI yang terbuka</span>
-          <h2 class="sec-h2">Setiap angka kecocokan selalu disertai alasan dan kendali pengguna</h2>
-          <p class="sec-sub">
-            Dirancang agar mahasiswa memahami bagaimana sistem membaca pengalamannya, bukan sekadar menerima skor tertutup.
-          </p>
+        <div class="sec-header-center reveal">
+          <h2 class="sec-h2">Fitur Utama Kariantara</h2>
+          <p class="sec-sub">Dirancang untuk kebutuhan pencari kerja dari level pemula hingga profesional sampai persiapan lamar.</p>
         </div>
 
-        <div class="cap-stack">
-          <!-- Row 1: Wide (1.45fr) + Narrow (1fr) -->
-          <div class="cap-row-a">
-            <article class="cap-card reveal">
-              <div>
-                <h3>Jembatan semantik per kalimat</h3>
-                <p>Sentence-BERT mencocokkan makna pengalamanmu dengan kualifikasi lowongan meskipun istilah yang dipakai berbeda, lalu menampilkan pasangan kalimatnya secara terbuka.</p>
-              </div>
-              <div class="cap-visual">
-                <div class="data-row">
-                  <span>"Visualisasi dashboard di tugas kuliah" → Menyusun BI &amp; Reporting KPI</span>
-                  <span class="meta-tag tag-pos mono">91%</span>
-                </div>
-                <div class="data-row">
-                  <span>"Mengolah data penjualan pakai Python &amp; SQL" → Data wrangling &amp; SQL querying</span>
-                  <span class="meta-tag tag-pos mono">94%</span>
-                </div>
-              </div>
-            </article>
+        <div class="feat-grid-4">
+          <article class="feat-card reveal">
+            <div class="feat-ico feat-ico-green">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <h3>Rekomendasi Semantik</h3>
+            <p>Lowongan disusun berdasarkan kecocokan makna kalimat pakai Sentence-BERT, bukan sekadar persamaan kata kunci teks.</p>
+          </article>
 
-            <article class="cap-card reveal" style="transition-delay:60ms;">
-              <div>
-                <h3>Kendali koreksi pengguna</h3>
-                <p>Kompetensi dengan tingkat keyakinan di bawah 80% ditandai otomatis agar kamu bisa memilih standar alternatif atau mengubah level kemahiran.</p>
-              </div>
-              <div class="cap-visual">
-                <div class="data-row">
-                  <span>Supervised ML Fundamentals</span>
-                  <span class="meta-tag tag-warn mono">74% tinjau</span>
-                </div>
-                <div style="font-size:13px; color:var(--ink-muted);">Frasa "paham dasar" terlalu umum tanpa nama algoritma spesifik.</div>
-              </div>
-            </article>
+          <article class="feat-card reveal" style="transition-delay:50ms;">
+            <div class="feat-ico feat-ico-blue">
+              <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h3>Analisis Skill Gap &amp; Misi Belajar</h3>
+            <p>Deteksi celah kompetensi paling krusial dan tutup lewat sesi belajar mikro 20 menit serta mini-proyek terstruktur.</p>
+          </article>
+
+          <article class="feat-card reveal" style="transition-delay:100ms;">
+            <div class="feat-ico feat-ico-gold">
+              <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/></svg>
+            </div>
+            <h3>Agregasi Berbagai Portal</h3>
+            <p>Satukan semua lowongan magang dan entry-level dari berbagai platform terkenal dengan penandaan status otomatis via Portal Bridge.</p>
+          </article>
+
+          <article class="feat-card reveal" style="transition-delay:150ms;">
+            <div class="feat-ico feat-ico-rose">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+            </div>
+            <h3>Portofolio Proof-of-Work</h3>
+            <p>Susun proyek nyata ke format STAR terukur, validasi tautan publik GitHub/Figma, dan bagikan kartu QR ke perekrut.</p>
+          </article>
+        </div>
+
+        <!-- Tambahan Terintegrasi: Kara Copilot & Smart Command Bar (⌘K) -->
+        <div id="kara-ai" class="kara-block reveal">
+          <div class="kara-head">
+            <div>
+              <span class="sec-kicker">Fitur Baru · Kara Copilot</span>
+              <h3>Ruang kerja AI dua panel yang bisa diajak diskusi dan simulasi</h3>
+            </div>
+            <span class="kara-kbd-chip">Smart Command Bar · <kbd>⌘K</kbd></span>
           </div>
 
-          <!-- Row 2: Narrow (1fr) + Wide (1.45fr) -->
-          <div class="cap-row-b">
-            <article class="cap-card reveal">
-              <div>
-                <h3>Verifikasi tautan dan struktur karya</h3>
-                <p>Sistem memeriksa domain tautan bukti publik dan kelengkapan struktur STAR. Karya tanpa tautan valid tidak mendapat lencana terverifikasi.</p>
-              </div>
+          <div class="kara-showcase">
+            <div class="kara-prompt-list" role="tablist" aria-label="Demo Kanvas Kara Copilot">
+              <button type="button" class="kara-prompt-btn active" data-kara-demo="skor">
+                <strong>1. Skor &amp; Simulasi What-If (72% → 80%)</strong>
+                <span>Audit 3 pilar SKKNI, Bukti Karya, Misi Belajar dan uji dampak sebelum belajar.</span>
+              </button>
+              <button type="button" class="kara-prompt-btn" data-kara-demo="koreksi">
+                <strong>2. Koreksi Human-in-the-Loop (74%)</strong>
+                <span>Inspeksi kenapa kompetensi ditandai kuning dan pilih standar ESCO yang paling tepat.</span>
+              </button>
+              <button type="button" class="kara-prompt-btn" data-kara-demo="lowongan">
+                <strong>3. Perbandingan Semantik Lowongan</strong>
+                <span>Cari peluang terbaik tanpa syarat tertentu atau bandingkan kecocokan lintas portal.</span>
+              </button>
+              <button type="button" class="kara-prompt-btn" data-kara-demo="verif">
+                <strong>4. STAR AI &amp; Anti-Empty-Link Verifier</strong>
+                <span>Pastikan proyek punya tautan publik valid dan metrik dampak terukur.</span>
+              </button>
+            </div>
+
+            <div class="kara-preview-pane">
               <div class="cap-visual">
-                <div class="data-row">
-                  <span class="mono" style="font-size:12px;">github.com/afief/retail-bi</span>
-                  <span class="meta-tag tag-pos">Terverifikasi</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong style="font-size:15px; color:var(--brand-900);" id="kd-title">Glass-Box Readiness Auditor</strong>
+                  <span class="meta-tag tag-pos mono" id="kd-badge">72% → 80% (+8%)</span>
                 </div>
-                <div class="data-row">
-                  <span class="mono" style="font-size:12px;">Tautan kosong</span>
-                  <span class="meta-tag tag-neg">Draf saja</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="cap-card reveal" style="transition-delay:60ms;">
-              <div>
-                <h3>Simulasi What-If dan jadwal belajar mikro</h3>
-                <p>Lihat proyeksi kenaikan kecocokan sebelum mulai belajar, lalu tutup celah keterampilan lewat sesi 20 menit dan mini-proyek ber-dataset nyata.</p>
-              </div>
-              <div class="cap-visual">
-                <div style="display:flex; justify-content:space-between; font-size:13px;">
-                  <span>Power BI (DAX &amp; KPI) · 14 dari 18 lowongan</span>
-                  <span class="mono">40% / 80%</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
-                <div class="data-row">
-                  <span>Rabu · DAX &amp; Visualisasi KPI Penjualan</span>
-                  <span class="mono" style="font-size:12px; color:var(--ink-muted);">20 mnt</span>
+                <p style="font-size:13.5px; color:var(--ink-secondary); line-height:1.55;" id="kd-desc">
+                  Skor 72% berasal dari SKKNI (45/50), Bukti Karya (20/35), dan Misi Belajar (7/15). Aktifkan skenario tutup gap Power BI untuk melihat proyeksi kenaikan langsung ke 80%.
+                </p>
+                <div class="data-row" style="background:var(--bg);">
+                  <span id="kd-row-lbl" style="font-size:13px; font-weight:600;">Tutup Gap Power BI (DAX &amp; KPI)</span>
+                  <span class="meta-tag tag-pos mono" id="kd-row-val">+8%</span>
                 </div>
               </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: STANDARDS & ECOSYSTEM (Quiet 4x2 Table) -->
-    <section id="standar" class="section">
-      <div class="wrap">
-        <div class="sec-header">
-          <span class="sec-kicker">Standar dan sumber data</span>
-          <h2 class="sec-h2">Mengacu klasifikasi kompetensi resmi dan portal lowongan aktif</h2>
-        </div>
-
-        <div class="std-grid">
-          <div class="std-cell"><span class="std-name">SKKNI Kemnaker</span><span class="std-role">Standar kompetensi kerja nasional</span></div>
-          <div class="std-cell"><span class="std-name">KBJI BPS 2026</span><span class="std-role">Klasifikasi baku jabatan Indonesia</span></div>
-          <div class="std-cell"><span class="std-name">ESCO</span><span class="std-role">Taksonomi keahlian dan profesi Eropa</span></div>
-          <div class="std-cell"><span class="std-name">Sentence-BERT</span><span class="std-role">Pencocokan kemiripan makna kalimat</span></div>
-          <div class="std-cell"><span class="std-name">Glints</span><span class="std-role">Sumber lowongan magang dan pemula</span></div>
-          <div class="std-cell"><span class="std-name">Kalibrr</span><span class="std-role">Sumber lowongan operasional dan data</span></div>
-          <div class="std-cell"><span class="std-name">LinkedIn</span><span class="std-role">Sumber lowongan teknologi dan produk</span></div>
-          <div class="std-cell"><span class="std-name">GitHub &amp; Figma</span><span class="std-role">Verifikasi tautan bukti karya publik</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: STICKY STACKING CARDS (CARA KERJA 3 TAHAP) -->
-    <section id="cara-kerja" class="section">
-      <div class="wrap">
-        <div class="sec-header reveal">
-          <span class="sec-kicker">Alur penggunaan</span>
-          <h2 class="sec-h2">Tiga tahap dari catatan kuliah menjadi bukti siap rekrut</h2>
-          <p class="sec-sub">Gulir ke bawah untuk melihat bagaimana setiap tahap saling terhubung dalam satu alur kerja.</p>
-        </div>
-
-        <div class="stack-deck" id="stack-deck">
-          <!-- Stack Card 01 -->
-          <article class="stack-card" data-stack="1">
-            <div class="stack-left">
-              <span class="stack-num mono">Tahap 01 / 03</span>
-              <h3>Tulis pengalaman atau unggah CV tanpa format kaku</h3>
-              <p>Mahasiswa tingkat awal cukup menuliskan proyek mata kuliah, kepanitiaan, atau organisasi dengan bahasa sehari-hari. Sistem menerjemahkannya ke unit standar SKKNI dan ESCO lengkap dengan alasan keyakinan AI.</p>
-              <div class="stack-meta-list">
-                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Mendukung input manual maupun unggah berkas PDF</span></div>
-                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Kendali koreksi Human-in-the-Loop pada setiap kompetensi</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span style="font-size:12px; color:var(--ink-muted);">Terhubung langsung dengan Beranda, Pemetaan Skill, Lowongan, &amp; Portofolio</span>
+                <a href="app.html" class="btn btn-royal" style="height:36px; padding:0 14px; font-size:12.5px;">Coba Kara Copilot</a>
               </div>
             </div>
-            <div class="cap-visual">
-              <div class="data-row">
-                <span>"mengolah data penjualan pakai Python"</span>
-                <span class="meta-tag tag-pos mono">92%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TIGA LANGKAH MENUJU KESIAPAN KERJA TERUKUR (#FFFFFF) -->
+    <section id="cara-kerja" class="section section-white">
+      <div class="wrap">
+        <div class="sec-header-center reveal">
+          <h2 class="sec-h2">Tiga Langkah Menuju Kesiapan Kerja Terukur</h2>
+          <p class="sec-sub">Lihat bagaimana Kariantara memproses profilmu dari pengalaman sehari-hari hingga portofolio siap rekrut.</p>
+        </div>
+
+        <div class="steps-grid-3">
+          <!-- Step 1 -->
+          <article class="step-card reveal">
+            <div class="step-card-copy">
+              <span class="step-num">Langkah 01</span>
+              <h3>Mulai dari CV PDF atau Cerita Bahasa Sehari-hari</h3>
+              <p>Tulis pengalaman kerja, proyek mandiri, atau unggah CV tanpa format kaku. Sistem langsung mengekstrak kompetensi inti.</p>
+            </div>
+            <div class="step-visual">
+              <div class="step-file-box">
+                <div>
+                  <strong style="font-size:13px; color:var(--brand-900); display:block;">CV-Afief-2026.pdf</strong>
+                  <span style="font-size:11.5px; color:var(--ink-muted);">240 KB · Terbaca otomatis</span>
+                </div>
+                <span class="meta-tag tag-pos">Siap</span>
               </div>
-              <div class="data-row">
-                <span>"visualisasi dashboard di tugas kuliah"</span>
-                <span class="meta-tag tag-pos mono">96%</span>
-              </div>
-              <div class="data-row">
-                <span>"paham dasar machine learning"</span>
-                <span class="meta-tag tag-warn mono">74% tinjau</span>
+              <a href="register.html" class="btn btn-royal" style="width:100%; height:36px; font-size:12.5px;">Mulai Input Pengalaman</a>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="step-card reveal" style="transition-delay:60ms;">
+            <div class="step-card-copy">
+              <span class="step-num">Langkah 02</span>
+              <h3>Terjemahkan Potensi ke Standar SKKNI &amp; Deteksi Skill Gap</h3>
+              <p>Frasa pengalamanmu dipetakan ke kode SKKNI &amp; ESCO lengkap dengan skor keyakinan AI dan peta celah keahlian.</p>
+            </div>
+            <div class="step-visual">
+              <div class="skill-bars">
+                <div class="skill-bar-item">
+                  <div class="skill-bar-row"><span>Python &amp; EDA</span><span class="mono">92%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:92%;"></div></div>
+                </div>
+                <div class="skill-bar-item">
+                  <div class="skill-bar-row"><span>SQL Querying</span><span class="mono">94%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:94%;"></div></div>
+                </div>
+                <div class="skill-bar-item">
+                  <div class="skill-bar-row"><span>Power BI (Gap)</span><span class="mono" style="color:var(--warn-fg);">40%</span></div>
+                  <div class="bar-track"><div class="bar-fill bar-fill-warn" style="width:40%;"></div></div>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Stack Card 02 -->
-          <article class="stack-card" data-stack="2">
-            <div class="stack-left">
-              <span class="stack-num mono">Tahap 02 / 03</span>
-              <h3>Periksa alasan kecocokan dan uji simulasi What-If</h3>
-              <p>Lihat pasangan kalimat antara pengalamanmu dan kualifikasi lowongan magang. Sebelum mulai belajar, aktifkan simulasi What-If untuk melihat proyeksi kenaikan skor secara langsung.</p>
-              <div class="stack-meta-list">
-                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Pencocokan makna kalimat lintas portal (Glints, Kalibrr, LinkedIn)</span></div>
-                <div class="stack-meta-item"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Prioritas skill gap otomatis berdasarkan dampak ke lowongan</span></div>
-              </div>
+          <!-- Step 3 -->
+          <article class="step-card reveal" style="transition-delay:120ms;">
+            <div class="step-card-copy">
+              <span class="step-num">Langkah 03</span>
+              <h3>Selesaikan Misi Belajar, Validasi Karya &amp; Lamar Cerdas</h3>
+              <p>Tutup gap lewat praktik mikro 20 menit, verifikasi tautan GitHub/Figma ke struktur STAR, dan lamar lowongan paling cocok.</p>
             </div>
-            <div class="cap-visual">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:13px; font-weight:500;">Junior Data Analyst Intern</span>
+            <div class="step-visual">
+              <div class="data-row">
+                <span style="font-size:12.5px;">Proyek: Retail Sales BI</span>
+                <span class="meta-tag tag-pos">Terverifikasi</span>
+              </div>
+              <div class="data-row">
+                <span style="font-size:12.5px;">Proyeksi Junior Data Analyst</span>
                 <span class="meta-tag tag-pos mono">78% → 86%</span>
               </div>
-              <div class="bar-track"><div class="bar-fill" style="width:86%; background:var(--pos-fg);"></div></div>
-              <div class="data-row">
-                <span>Tutup gap: Power BI (DAX &amp; KPI)</span>
-                <span class="mono" style="font-size:12px; color:var(--pos-fg);">+8% · 12 jam</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Stack Card 03 -->
-          <article class="stack-card" data-stack="3">
-            <div class="stack-left">
-              <span class="stack-num mono">Tahap 03 / 03</span>
-              <h3>Susun portofolio STAR dan bagikan kartu terverifikasi</h3>
-              <p>Kerjakan sesi belajar mikro 20 menit di sela jadwal kuliah, rapikan hasil mini-proyek ke struktur Konteks, Peran, dan Hasil Terukur, lalu kirim kartu bukti karya ber-tautan valid ke perekrut.</p>
-              <div style="padding-top:4px;">
-                <a href="register.html" class="btn btn-primary btn-nav">Buat akun dan coba sekarang</a>
-              </div>
-            </div>
-            <div class="pow-stage" style="padding:16px;">
-              <div class="pow-card">
-                <div class="pow-meta">
-                  <span class="mono">Kariantara · Bukti karya terverifikasi</span>
-                  <span class="mono">SKKNI 2026</span>
-                </div>
-                <div>
-                  <div class="pow-name">Afief Amar Purnomo</div>
-                  <div class="pow-sub">Analisis Data Penjualan Ritel · Rekap laporan 65% lebih cepat</div>
-                </div>
-                <div class="pow-tags">
-                  <span class="mono">Python</span>
-                  <span class="mono">SQL</span>
-                  <span class="mono">BI &amp; Dashboard</span>
-                </div>
-              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: FAQ -->
-    <section id="pertanyaan" class="section">
-      <div class="wrap faq-wrap">
-        <div class="sec-header" style="margin-bottom:0;">
-          <span class="sec-kicker">Pertanyaan umum</span>
-          <h2 class="sec-h2">Hal yang sering ditanyakan mahasiswa</h2>
+    <!-- SECTION 5: INTIP LOWONGAN YANG DIPETAKAN UNTUKMU (3 + 2 Staggered, #F7F8FC) -->
+    <section id="lowongan-preview" class="section">
+      <div class="wrap">
+        <div class="sec-header-center reveal">
+          <h2 class="sec-h2">Intip Lowongan yang Dipetakan Untukmu</h2>
+          <p class="sec-sub">Lengkap dengan skor kecocokan SKKNI, transparansi sumber portal, dan potensi naik skor lewat simulasi What-If.</p>
+        </div>
+
+        <div class="jobs-stagger">
+          <div class="jobs-row-3">
+            <article class="job-preview-card reveal">
+              <div class="job-preview-top">
+                <span class="meta-tag tag-neutral">Glints</span>
+                <span class="meta-tag tag-pos mono">78% Cocok</span>
+              </div>
+              <div>
+                <h3>Junior Data Analyst Intern</h3>
+                <div class="job-preview-meta">PT Nusantara Digital · Jakarta (Hybrid)</div>
+              </div>
+              <div class="job-salary">Rp 2,5 jt/bln</div>
+              <div class="job-chips">
+                <span class="meta-tag tag-pos">Python</span>
+                <span class="meta-tag tag-pos">SQL</span>
+                <span class="meta-tag tag-warn">Gap: Power BI (+8%)</span>
+              </div>
+            </article>
+
+            <article class="job-preview-card reveal" style="transition-delay:60ms;">
+              <div class="job-preview-top">
+                <span class="meta-tag tag-neutral">Kalibrr</span>
+                <span class="meta-tag tag-pos mono">75% Cocok</span>
+              </div>
+              <div>
+                <h3>Business Operations &amp; Reporting</h3>
+                <div class="job-preview-meta">PT Kreasi Niaga · Bandung (Hybrid)</div>
+              </div>
+              <div class="job-salary">Rp 3,5 jt/bln</div>
+              <div class="job-chips">
+                <span class="meta-tag tag-pos">Data Analysis</span>
+                <span class="meta-tag tag-pos">Python</span>
+                <span class="meta-tag tag-warn">Gap: Power BI (+9%)</span>
+              </div>
+            </article>
+
+            <article class="job-preview-card reveal" style="transition-delay:120ms;">
+              <div class="job-preview-top">
+                <span class="meta-tag tag-neutral">LinkedIn</span>
+                <span class="meta-tag tag-pos mono">71% Cocok</span>
+              </div>
+              <div>
+                <h3>Data &amp; Analytics Trainee</h3>
+                <div class="job-preview-meta">PT Solusi Awan · Remote</div>
+              </div>
+              <div class="job-salary">Rp 2,8 jt/bln</div>
+              <div class="job-chips">
+                <span class="meta-tag tag-pos">SQL</span>
+                <span class="meta-tag tag-pos">Python</span>
+                <span class="meta-tag tag-warn">Gap: Power BI (+10%)</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="jobs-row-2">
+            <article class="job-preview-card reveal">
+              <div class="job-preview-top">
+                <span class="meta-tag tag-neutral">LinkedIn</span>
+                <span class="meta-tag tag-pos mono">66% → 77%</span>
+              </div>
+              <div>
+                <h3>Product Analyst Intern</h3>
+                <div class="job-preview-meta">PT Bank Digital Nusantara · Jakarta (Hybrid)</div>
+              </div>
+              <div class="job-salary">Rp 3,0 jt/bln</div>
+              <div class="job-chips">
+                <span class="meta-tag tag-neutral">Tanpa Power BI</span>
+                <span class="meta-tag tag-pos">SQL</span>
+                <span class="meta-tag tag-warn">Gap: A/B Testing (+11%)</span>
+              </div>
+            </article>
+
+            <article class="job-preview-card reveal" style="transition-delay:60ms;">
+              <div class="job-preview-top">
+                <span class="meta-tag tag-neutral">Glints</span>
+                <span class="meta-tag tag-pos mono">73% Cocok</span>
+              </div>
+              <div>
+                <h3>Junior BI Developer Intern</h3>
+                <div class="job-preview-meta">PT Data Raya Indonesia · Jakarta (Hybrid)</div>
+              </div>
+              <div class="job-salary">Rp 3,2 jt/bln</div>
+              <div class="job-chips">
+                <span class="meta-tag tag-pos">SQL</span>
+                <span class="meta-tag tag-pos">BI &amp; Dashboard</span>
+                <span class="meta-tag tag-warn">Gap: DAX (+7%)</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SERING DITANYAKAN (#FFFFFF) -->
+    <section id="pertanyaan" class="section section-white">
+      <div class="wrap faq-center-wrap">
+        <div class="sec-header-center">
+          <h2 class="sec-h2">Sering Ditanyakan</h2>
+          <p class="sec-sub">Hal yang sering ditanyakan sebelum memulai pemetaan kompetensi.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq" open>
             <summary>
-              <span>Apakah saya wajib memiliki CV formal untuk mulai</span>
-              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Apakah harus membuat CV terlebih dahulu?</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <p class="faq-ans">Tidak wajib. Kamu bisa langsung menuliskan pengalaman proyek mata kuliah, organisasi, atau magang dengan bahasa sehari-hari untuk dipetakan ke standar SKKNI dan ESCO.</p>
+            <p class="faq-ans">Tidak wajib. Kamu bisa langsung menulis pengalaman kerja, proyek mandiri, organisasi, atau magang dengan bahasa sehari-hari. Kariantara akan menerjemahkannya ke standar SKKNI &amp; ESCO dan langsung mencocokkannya ke lowongan yang tersedia.</p>
           </details>
           <details class="faq">
             <summary>
-              <span>Bagaimana jika hasil pemetaan AI kurang sesuai</span>
-              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Dari mana perhitungan skor kesiapan kerja berasal?</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <p class="faq-ans">Setiap hasil pemetaan menampilkan tingkat keyakinan dan alasannya. Kamu bisa memilih standar alternatif, mengubah level kemahiran, atau menghapus kompetensi kapan saja.</p>
+            <p class="faq-ans">Skor 0–100% dihitung secara transparan dari tiga pilar: Kompetensi SKKNI/ESCO (bobot 50%), Bukti Karya Proof-of-Work terverifikasi (bobot 35%), dan Misi Belajar Mikro (bobot 15%).</p>
           </details>
           <details class="faq">
             <summary>
-              <span>Bagaimana sistem memverifikasi portofolio bukti karya</span>
-              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Bagaimana cara kerja Portal Bridge saat melamar lowongan?</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <p class="faq-ans">Kariantara memeriksa validitas domain tautan publik (GitHub, Figma, Google Drive, atau Kaggle) serta kelengkapan struktur STAR terukur. Tanpa tautan yang valid, proyek hanya disimpan sebagai draf.</p>
+            <p class="faq-ans">Saat kamu menekan Lamar, Kariantara membuka tautan resmi lowongan di portal asal (Glints, Kalibrr, atau LinkedIn) sambil mencatat status lamaran dan menyertakan tautan kartu Proof-of-Work milikmu.</p>
           </details>
           <details class="faq">
             <summary>
-              <span>Apa bedanya Kariantara dengan portal lowongan kerja biasa</span>
-              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <span>Apa peran Kara Copilot di dalam aplikasi?</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <p class="faq-ans">Kariantara tidak berhenti pada daftar lowongan. Sistem menjelaskan alasan kecocokan per kalimat, menyediakan simulasi What-If, dan menyambungkan celah keterampilan langsung ke jadwal belajar mikro 20 menit.</p>
+            <p class="faq-ans">Kara Copilot membantu menjelaskan alasan skor secara langsung, mensimulasikan skenario What-If sebelum kamu belajar skill baru, serta memvalidasi struktur STAR dan tautan publik portofolio.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: QUIET CLOSING BAND -->
-    <section class="section" style="padding-bottom:0;">
+    <!-- SECTION 7: BANNER CTA (GRADIENT #0E2672 -> #1054CD) -->
+    <section class="section section-white" style="padding-top:16px;">
       <div class="wrap">
-        <div class="close-band">
-          <div style="max-width:560px; display:flex; flex-direction:column; gap:8px;">
-            <h2 class="sec-h2">Mulai petakan kompetensimu hari ini</h2>
-            <p class="sec-sub">Uji langsung jembatan semantik SKKNI, simulasi What-If, dan verifikasi portofolio STAR di aplikasi Kariantara.</p>
+        <div class="close-band-royal">
+          <div class="close-band-copy">
+            <div class="close-brand">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.16)" />
+                <path d="M10 9V23M10 16L20 9.5M14.5 13.5L21.5 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Kariantara</span>
+            </div>
+            <h2>Siap Melangkah ke Karier Impianmu?</h2>
+            <p>Mulai audit kompetensimu sekarang dalam hitungan detik. Temukan kekuatan tersembunyimu, tutup celah skill, dan bangun portofolio nyata bersama Kara Copilot.</p>
           </div>
-          <a href="app.html" class="btn btn-primary">
-            <span>Buka aplikasi Kariantara</span>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
+          <div class="close-band-actions">
+            <a href="app.html" class="btn btn-gold">
+              <span>Buka Aplikasi Sekarang</span>
+              <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <!-- FOOTER (100px, GRADIENT #0E2672 -> #1054CD) -->
+  <footer class="footer-royal">
     <div class="wrap footer-inner">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <span style="font-weight:500; color:var(--ink);">Kariantara</span>
-        <span>Dari Potensi ke Profesi</span>
-      </div>
-      <div>Tim Waktunya Tampil · Telkom University Purwokerto · IGNITE 2026</div>
+      <a href="#top" class="footer-brand">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.16)" />
+          <path d="M10 9V23M10 16L20 9.5M14.5 13.5L21.5 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Kariantara</span>
+      </a>
+
+      <div class="footer-copy">© 2026 Kariantara. Hak cipta dilindungi undang-undang.</div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <a href="#top">Beranda</a>
+        <a href="#masalah">Masalah</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#lowongan-preview">Lowongan</a>
+        <a href="#pertanyaan">FAQ</a>
+      </nav>
     </div>
   </footer>
 
   <script>
-    // Interactive Semantic Bridge in Hero Preview
-    const PHRASES = {
-      bi: {
-        code: 'SKKNI-DA-01 · SKKNI',
-        std: 'Business Intelligence & Data Visualization',
-        reason: 'Frasa visualisasi dashboard cocok langsung dengan unit pelaporan BI pada SKKNI.',
-        conf: '96%',
-        cls: 'tag-pos',
-      },
-      py: {
-        code: 'ESCO-PY-12 · ESCO',
-        std: 'Python Data Wrangling & EDA',
-        reason: 'Kombinasi mengolah data penjualan dan Python selaras dengan pengolahan data eksploratif.',
-        conf: '92%',
-        cls: 'tag-pos',
-      },
-      sql: {
-        code: 'SKKNI-DB-04 · SKKNI',
-        std: 'SQL Querying & Relational Database',
-        reason: 'Menyebut bahasa query eksplisit yang sesuai dengan standar basis data relasional.',
-        conf: '94%',
-        cls: 'tag-pos',
-      },
-      ml: {
-        code: 'ESCO-ML-07 · ESCO',
-        std: 'Supervised Machine Learning Fundamentals',
-        reason: 'Frasa paham dasar bersifat umum tanpa nama algoritma spesifik, sehingga perlu ditinjau pengguna.',
-        conf: '74% tinjau',
-        cls: 'tag-warn',
-      },
-    };
-
-    document.querySelectorAll('.phrase-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.phrase-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const d = PHRASES[btn.dataset.p];
-        document.getElementById('hm-code').textContent = d.code;
-        document.getElementById('hm-std').textContent = d.std;
-        document.getElementById('hm-reason').textContent = d.reason;
-        const conf = document.getElementById('hm-conf');
-        conf.textContent = d.conf;
-        conf.className = `meta-tag mono ${d.cls}`;
-      });
-    });
-
-    // Interactive What-If Toggle with Animated Number Counter (78% -> 86%)
+    // Interactive Hero What-If Toggle (72% -> 80%)
     let simOn = false;
     const wfBtn = document.getElementById('hero-whatif-btn');
     const wfChk = document.getElementById('hero-whatif-chk');
-    const scoreTag = document.getElementById('hero-score-tag');
+    const scoreVal = document.getElementById('hero-score-val');
+    const scoreSub = document.getElementById('hero-score-sub');
 
-    function animateScore(from, to, suffix) {
+    function animateScore(from, to) {
       const start = performance.now();
       const dur = 360;
       const tick = (now) => {
         const p = Math.min(1, (now - start) / dur);
         const eased = 1 - Math.pow(1 - p, 3);
-        const cur = Math.round(from + (to - from) * eased);
-        scoreTag.textContent = `${cur}% ${suffix}`;
+        scoreVal.textContent = `${Math.round(from + (to - from) * eased)}%`;
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
@@ -459,12 +567,62 @@
       wfChk.innerHTML = simOn
         ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
         : '';
-      scoreTag.className = `meta-tag mono ${simOn ? 'tag-pos' : 'tag-neutral'}`;
-      if (simOn) animateScore(78, 86, '(+8% simulasi)');
-      else animateScore(86, 78, 'cocok');
+      if (simOn) {
+        animateScore(72, 80);
+        scoreSub.textContent = 'Proyeksi (+8% Power BI)';
+      } else {
+        animateScore(80, 72);
+        scoreSub.textContent = 'Siap Kerja';
+      }
     });
 
-    // Scroll-Reveal Stagger (IntersectionObserver)
+    // Interactive Kara Copilot Showcase Tabs
+    const KARA_DEMOS = {
+      skor: {
+        title: 'Glass-Box Readiness Auditor',
+        badge: '72% → 80% (+8%)',
+        desc: 'Skor 72% berasal dari SKKNI (45/50), Bukti Karya (20/35), dan Misi Belajar (7/15). Aktifkan skenario tutup gap Power BI untuk melihat proyeksi kenaikan langsung ke 80%.',
+        rowLbl: 'Tutup Gap Power BI (DAX & KPI)',
+        rowVal: '+8%',
+      },
+      koreksi: {
+        title: 'Inspektor Bukti Semantik (ESCO-ML-07)',
+        badge: '74% Tinjau → Valid',
+        desc: 'Frasa "paham dasar machine learning" terlalu umum tanpa menyebut algoritma atau proyek. Pilih standar ESCO yang paling akurat untuk menyinkronkan ke Pemetaan Skill.',
+        rowLbl: 'Supervised Machine Learning Fundamentals',
+        rowVal: '+2%',
+      },
+      lowongan: {
+        title: 'Perbandingan Semantik Lowongan',
+        badge: '66% → 77%',
+        desc: 'Product Analyst Intern di PT Bank Digital Nusantara tidak mensyaratkan Power BI; fokus pada SQL dan analitik funnel produk.',
+        rowLbl: 'Alternatif Terbaik Tanpa Power BI',
+        rowVal: '+11%',
+      },
+      verif: {
+        title: 'Audit Verifikasi Proof-of-Work (STAR)',
+        badge: 'Anti-Empty-Link',
+        desc: 'Hanya tautan publik valid (GitHub, Figma, Google Drive, Kaggle) dan struktur Konteks–Peran–Hasil dengan angka dampak yang mendapat lencana terverifikasi.',
+        rowLbl: 'Analisis Data Penjualan Ritel (GitHub)',
+        rowVal: 'Terverifikasi',
+      },
+    };
+
+    document.querySelectorAll('.kara-prompt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kara-prompt-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const d = KARA_DEMOS[btn.dataset.karaDemo];
+        if (!d) return;
+        document.getElementById('kd-title').textContent = d.title;
+        document.getElementById('kd-badge').textContent = d.badge;
+        document.getElementById('kd-desc').textContent = d.desc;
+        document.getElementById('kd-row-lbl').textContent = d.rowLbl;
+        document.getElementById('kd-row-val').textContent = d.rowVal;
+      });
+    });
+
+    // Scroll-Reveal Stagger
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -474,27 +632,9 @@
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12 }
     );
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-    // Sticky Stacking Cards Depth Effect on Scroll
-    const stackCards = [...document.querySelectorAll('.stack-card')];
-    const updateStackDepth = () => {
-      if (window.innerWidth <= 960) return;
-      stackCards.forEach((card, i) => {
-        card.classList.remove('is-buried-1', 'is-buried-2');
-        const next1 = stackCards[i + 1];
-        const next2 = stackCards[i + 2];
-        if (next2 && next2.getBoundingClientRect().top <= 200) {
-          card.classList.add('is-buried-2');
-        } else if (next1 && next1.getBoundingClientRect().top <= 190) {
-          card.classList.add('is-buried-1');
-        }
-      });
-    };
-    window.addEventListener('scroll', () => requestAnimationFrame(updateStackDepth), { passive: true });
-    updateStackDepth();
   </script>
 </body>
 </html>
